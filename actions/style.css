@@ -14,13 +14,13 @@
   2. Colors          all colors in one place
   3. Page + cards    one card fills the screen
   4. Text + buttons  the parts every card uses
-  5. Ducks           yellow, blue and party duck
+  5. Duck + robot    the drawings
   6. Card 1 to 6     the look of each screen
   7. Home, dots, arrow
-  8. Movement        the bouncing and hopping
+  8. Movement        the bouncing and working
   9. Phone on its side, and less movement
 
-  Try it: change --purple to #3fd8ff and reload the page.
+  Try it: change --silver to #3fd8ff and reload the page.
 ==============================================================
 */
 
@@ -42,14 +42,12 @@
   --black: #000;
   --white: #fff;
   --yellow: #ffd91a;
-  --blue: #3f8cff;
   --cyan: #3fd8ff;
+  --silver: #c9d1dc;
   --grey: #24262d;
-  --purple: #b98aff;
-  --red: #ff4438;
-  --line: #5a5e6b;
+  --light-grey: #b9bcc4;
   --duck-color: var(--yellow);
-  --hat: 0;
+  --awake: 1;
 }
 
 * {
@@ -129,7 +127,7 @@ button,
   padding: 0 24px;
   border: 0;
   border-radius: 999px;
-  background: var(--purple);
+  background: var(--silver);
   color: var(--black);
   font: 700 18px/1 Outfit, sans-serif;
   text-decoration: none;
@@ -155,20 +153,6 @@ a:focus-visible {
   transition: fill .25s;
 }
 
-.duck-hat {
-  opacity: var(--hat);
-  transition: opacity .2s;
-}
-
-.blue-duck {
-  --duck-color: var(--blue);
-}
-
-.party-duck {
-  --duck-color: var(--blue);
-  --hat: 1;
-}
-
 .scene {
   display: block;
   width: min(100%, 440px, 48vh);
@@ -176,187 +160,196 @@ a:focus-visible {
   overflow: visible;
 }
 
+.robot-awake,
+.robot-light {
+  opacity: var(--awake);
+}
+
+.robot-asleep {
+  opacity: calc(1 - var(--awake));
+}
+
 #card-1 h1 {
-  color: var(--purple);
-  font-size: clamp(52px, min(15vw, 12vh), 104px);
+  color: var(--silver);
+  font-size: clamp(44px, min(14vw, 11vh), 96px);
   line-height: .95;
 }
 
-#card-1 .scene {
-  width: min(100%, 400px, 40vh);
+#sleepy-robot {
+  width: min(100%, 440px, 46vh);
+  padding: 0;
+  border-radius: 24px;
+  background: none;
 }
 
-.safe-duck,
-.sad-egg {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transition: transform .3s cubic-bezier(.2, 1.6, .4, 1), opacity .1s;
+#sleepy-robot .scene {
+  width: 100%;
 }
 
-.sad-egg,
-.broken .safe-duck {
+.robot-sleeps {
+  --awake: 0;
+}
+
+.robot-sleeps #sleepy-robot {
+  animation: shake-robot 1.5s ease-in-out infinite;
+}
+
+.sleep-letters {
   opacity: 0;
-  transform: scale(.3);
+  fill: var(--white);
+  font: 400 44px "Lilita One", Outfit, sans-serif;
 }
 
-.broken .sad-egg {
+.big-letter {
+  font-size: 64px;
+}
+
+.robot-sleeps .sleep-letters {
   opacity: 1;
-  transform: none;
 }
 
-#red-button {
-  min-width: 96px;
-  min-height: 96px;
-  border: 6px solid var(--white);
-  background: var(--red);
-  font: 400 52px/1 "Lilita One", Outfit, sans-serif;
+.hop .big-robot {
+  animation: hop .4s ease-out;
 }
 
-.broken #red-button {
-  background: var(--purple);
-  font-size: 30px;
+#card-2 {
+  --awake: 0;
 }
 
-.save-path {
-  width: min(100%, 460px, 50vh);
+#card-2.pushed {
+  --awake: 1;
 }
 
-.save-point circle {
-  fill: var(--grey);
-  stroke: var(--line);
-  stroke-width: 8px;
-  transition: fill .15s, stroke .15s;
+#card-2 .scene {
+  width: min(100%, 420px, 42vh);
 }
 
-.save-point path,
-.saved-duck {
+.pushed .pushed-code {
+  transform: translate(190px, 182px);
+  animation: push-code .5s ease-in;
+}
+
+.pushed .working-robot {
+  animation: work .5s ease-in-out .5s infinite;
+}
+
+.big-paper {
+  display: grid;
+  gap: clamp(8px, 1.6vh, 14px);
+  width: min(100%, 420px);
+  padding: clamp(14px, 2.6vh, 26px) clamp(16px, 5vw, 28px);
+  border-radius: 20px 56px 20px 20px;
+  background: var(--white);
+  color: var(--black);
+  text-align: left;
+}
+
+.big-paper strong {
+  padding-bottom: 6px;
+  border-bottom: 4px solid var(--silver);
+  font: 400 34px/1.1 "Lilita One", Outfit, sans-serif;
+}
+
+.paper-line {
+  position: relative;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: clamp(52px, 9vh, 72px);
+  padding: 0 8px;
+  border-radius: 14px;
+  background: none;
+  font-size: clamp(22px, 6vw, 28px);
+}
+
+.paper-line::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  left: 8px;
+  height: 18px;
+  margin-top: -9px;
+  border-radius: 9px;
+  background: var(--light-grey);
+}
+
+.paper-line svg {
+  flex: none;
+  width: 46px;
+  height: 46px;
+}
+
+.paper-line svg,
+.paper-line b {
   opacity: 0;
 }
 
-.saved-duck {
-  transform: translateY(-60px);
-  transition: transform .4s cubic-bezier(.2, 1.4, .4, 1), opacity .1s;
+.paper-line.open::before {
+  opacity: 0;
 }
 
-[data-saves="1"] .save-point:nth-of-type(-n+1) circle,
-[data-saves="2"] .save-point:nth-of-type(-n+2) circle,
-[data-saves="3"] .save-point:nth-of-type(-n+3) circle {
-  fill: var(--purple);
-  stroke: var(--purple);
-}
-
-[data-saves="1"] .save-point:nth-of-type(-n+1) path,
-[data-saves="2"] .save-point:nth-of-type(-n+2) path,
-[data-saves="3"] .save-point:nth-of-type(-n+3) path {
+.paper-line.open svg,
+.paper-line.open b {
   opacity: 1;
 }
 
-[data-saves="1"] .save-point:nth-of-type(-n+1) .saved-duck,
-[data-saves="2"] .save-point:nth-of-type(-n+2) .saved-duck,
-[data-saves="3"] .save-point:nth-of-type(-n+3) .saved-duck {
-  opacity: 1;
-  transform: none;
-}
-
-.walking-duck {
-  transform: translateX(-8px);
-  transition: transform .45s cubic-bezier(.3, 0, .2, 1);
-}
-
-[data-saves="1"] .walking-duck {
-  --duck-color: var(--blue);
-  transform: translateX(122px);
-}
-
-[data-saves="2"] .walking-duck,
-[data-saves="3"] .walking-duck {
-  --duck-color: var(--blue);
-  --hat: 1;
-  transform: translateX(252px);
-}
-
-.jump .duck-jump,
-.jump .noted-duck {
-  animation: hop .45s ease-out;
-}
-
-#card-3 .scene {
-  width: min(80%, 320px, 30vh);
-}
-
-#card-4 {
-  gap: clamp(8px, 2vh, 22px);
+.paper-line.jump svg,
+.paper-line.jump b {
+  animation: bounce .5s ease-out;
 }
 
 #card-4 .scene {
-  width: min(66%, 280px, 28vh);
+  width: min(100% + 12px, 600px, 66vh);
 }
 
-#card-4[data-version="1"] .changing-duck {
-  --duck-color: var(--blue);
+.result {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform .4s cubic-bezier(.2, 1.6, .4, 1), opacity .15s;
 }
 
-#card-4[data-version="2"] .changing-duck {
-  --duck-color: var(--blue);
-  --hat: 1;
+[data-result="green"] .green-result {
+  transform: translateX(85px) scale(1.15);
 }
 
-.history {
-  display: grid;
-  width: min(100%, 340px);
+[data-result="red"] .red-result {
+  transform: translateX(-85px) scale(1.15);
 }
 
-.history button {
-  position: relative;
-  justify-content: flex-start;
-  min-height: 60px;
-  padding: 0 12px 0 60px;
-  border-radius: 18px;
+[data-result="green"] .red-result,
+[data-result="red"] .green-result {
+  opacity: 0;
+}
+
+[data-result="green"] .watching-duck {
+  animation: hop .4s ease-out;
+}
+
+[data-result="red"] .watching-duck {
+  animation: shake .3s;
+}
+
+.switch {
+  display: flex;
+  gap: 6px;
+  width: min(100%, 360px);
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--grey);
+}
+
+.switch button {
+  flex: 1;
+  padding: 0 12px;
+  min-height: 56px;
   background: none;
   color: var(--white);
-  font-size: 21px;
+  font-size: 20px;
 }
 
-.history button::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 26px;
-  width: 6px;
-  background: var(--line);
-}
-
-.history button:first-child::before {
-  top: 50%;
-}
-
-.history button:last-child::before {
-  bottom: 50%;
-}
-
-.history button::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 16px;
-  width: 26px;
-  height: 26px;
-  margin-top: -13px;
-  box-sizing: border-box;
-  border: 6px solid var(--line);
-  border-radius: 50%;
-  background: var(--black);
-}
-
-.history [aria-pressed="true"] {
-  background: var(--grey);
-  color: var(--purple);
-}
-
-.history [aria-pressed="true"]::after {
-  border-color: var(--purple);
-  background: var(--purple);
+.switch button[aria-pressed="true"] {
+  background: var(--silver);
+  color: var(--black);
 }
 
 #card-5 {
@@ -364,7 +357,7 @@ a:focus-visible {
 }
 
 #card-5 .scene {
-  width: min(100%, 420px, 40vh);
+  width: min(100%, 440px, 36vh);
 }
 
 .answers {
@@ -380,7 +373,7 @@ a:focus-visible {
 }
 
 .answers .right {
-  background: var(--purple);
+  background: var(--silver);
   color: var(--black);
 }
 
@@ -388,10 +381,20 @@ a:focus-visible {
   animation: shake .3s;
 }
 
+.flying-message {
+  transition: transform .5s cubic-bezier(.2, 1.4, .4, 1) .15s, opacity .1s .15s;
+}
+
+.message-hidden .flying-message {
+  opacity: 0;
+  transform: translate(170px, 130px) scale(.3);
+  transition: none;
+}
+
 #card-6 {
   gap: clamp(8px, 2vh, 22px);
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
-  background: var(--purple);
+  background: var(--silver);
   color: var(--black);
 }
 
@@ -425,22 +428,10 @@ a:focus-visible {
   outline-color: var(--white);
 }
 
-.small-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--black);
-  font-weight: 700;
-}
-
 #card-6 small {
   max-width: 34em;
   font-size: 14px;
   line-height: 1.4;
-}
-
-.last-point {
-  fill: var(--purple);
 }
 
 .home-button {
@@ -524,15 +515,31 @@ a:focus-visible {
   40% { transform: translateY(-36px); }
 }
 
-@keyframes bounce {
-  30% { transform: translateY(-22px) rotate(-8deg) scale(1.1); }
-  60% { transform: translateY(4px) rotate(5deg); }
-}
-
 @keyframes shake {
   25% { transform: translateX(-8px); }
   50% { transform: translateX(8px); }
   75% { transform: translateX(-5px); }
+}
+
+@keyframes shake-robot {
+  0%, 45%, 100% { transform: none; }
+  8%, 24% { transform: translateX(-7px) rotate(-3deg); }
+  16%, 32% { transform: translateX(7px) rotate(3deg); }
+}
+
+@keyframes push-code {
+  0% { transform: none; }
+  50% { transform: translate(120px, 10px); }
+}
+
+@keyframes work {
+  25% { transform: translateY(-6px) rotate(-1deg); }
+  75% { transform: translateY(3px) rotate(1deg); }
+}
+
+@keyframes bounce {
+  30% { transform: translateY(-10px) scale(1.12); }
+  60% { transform: translateY(3px); }
 }
 
 @media (max-height: 499px) and (orientation: landscape) {
@@ -548,48 +555,35 @@ a:focus-visible {
     left: auto;
   }
 
-  #card-1 .scene {
-    width: 38vh;
-  }
-
-  #red-button {
-    min-width: 72px;
-    min-height: 64px;
-    font-size: 38px;
-  }
-
-  .save-path {
+  #sleepy-robot {
     width: 52vh;
+  }
+
+  .big-paper {
+    gap: 4px;
+    padding: 10px 22px;
+  }
+
+  .big-paper strong {
+    padding-bottom: 2px;
+    font-size: 24px;
+  }
+
+  .paper-line {
+    min-height: 44px;
+  }
+
+  .paper-line svg {
+    width: 36px;
+    height: 36px;
   }
 
   .answers {
     grid-template-columns: 1fr 1fr;
   }
 
-  #card-3 .scene {
-    width: 40vh;
-  }
-
-  #card-4 .scene {
-    width: 40vh;
-  }
-
-  .history {
-    grid-template-columns: repeat(3, auto);
-    width: auto;
-  }
-
-  .history button {
-    padding: 0 14px 0 50px;
-    font-size: 17px;
-  }
-
-  .history button::before {
-    display: none;
-  }
-
   #card-5 .scene {
-    width: 46vh;
+    width: 42vh;
   }
 
   #card-6 .scene {

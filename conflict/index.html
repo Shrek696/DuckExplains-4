@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck, the box, the hats, the note and the star
+  3. Home button   the way back to the start page
+  4. Card 1        Two hats. One duck. Fight!
+  5. Card 2        Conflict = two changes, same spot
+  6. Card 3        You pick the winner
+  7. Card 4        When does Git ask you?
+  8. Card 5        Conflict! Is everything broken?
+  9. Card 6        Conflict = Git asks you to choose
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change "You pick the winner" and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a merge conflict? Start a hat fight and find out in about 30 seconds.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a merge conflict?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+
+    <symbol id="pink-hat" viewBox="104 -30 76 72">
+      <path d="M112 38L140 -20L170 34C152 26 130 28 112 38Z" fill="#ff3d7f"/>
+      <path d="M124 14L158 12M132 -4L149 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="140" cy="-19" r="8" fill="#fff"/>
+    </symbol>
+    <symbol id="blue-hat" viewBox="104 -30 76 72">
+      <path d="M112 38L140 -20L170 34C152 26 130 28 112 38Z" fill="#3f8cff"/>
+      <path d="M124 14L158 12M132 -4L149 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="140" cy="-19" r="8" fill="#fff"/>
+    </symbol>
+    <symbol id="note" viewBox="0 0 100 100">
+      <path d="M8 8H92V70L70 92H8Z" fill="#fff"/>
+      <path d="M92 70H70V92Z" fill="#b9bcc4"/>
+      <path d="M24 34H76M24 52H76M24 70H52" stroke="#b9bcc4" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="50" cy="12" r="8" fill="#ff4438"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 100 100">
+      <path class="star-shape" d="M50 10L62 36L90 39L69 58L75 86L50 72L25 86L31 58L10 39L38 36Z" stroke-width="10" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what is a merge conflict?">
+
+  <section id="card-1">
+    <h1>Two&nbsp;hats. One&nbsp;duck. Fight!</h1>
+    <button id="hat-fight" class="scene-button" aria-label="Start the hat fight">
+      <svg class="scene" viewBox="0 0 400 400" aria-hidden="true">
+        <g class="flying-stars">
+          <use href="#star" x="193" y="105" width="50" height="50"/>
+          <use href="#star" x="193" y="105" width="50" height="50"/>
+          <use href="#star" x="193" y="105" width="50" height="50"/>
+          <use href="#star" x="193" y="105" width="50" height="50"/>
+          <use href="#star" x="193" y="105" width="50" height="50"/>
+          <use href="#star" x="193" y="105" width="50" height="50"/>
+        </g>
+        <g class="fight-duck"><use href="#duck" x="78" y="164" width="240" height="236"/></g>
+        <g class="left-hat"><use href="#pink-hat" x="38" y="40" width="114" height="108"/></g>
+        <g class="right-hat"><use href="#blue-hat" x="284" y="40" width="114" height="108"/></g>
+      </svg>
+    </button>
+    <p aria-live="polite">Tap it</p>
+  </section>
+
+  <section id="card-2">
+    <h2>Conflict = two changes, same spot</h2>
+    <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><use href="#duck" x="70" y="25" width="260" height="256"/></g>
+      <use href="#box-front"/>
+      <path class="same-spot" d="M142 284L261 279L263 328L144 333Z" fill="none" stroke-width="6" stroke-dasharray="14 10"/>
+      <g class="note left-note"><use href="#note" x="84" y="226" width="150" height="150"/><use href="#pink-hat" x="116" y="254" width="86" height="81"/></g>
+      <g class="note right-note"><use href="#note" x="168" y="226" width="150" height="150"/><use href="#blue-hat" x="200" y="254" width="86" height="81"/></g>
+    </svg>
+    <button id="notes-button"><span><span id="notes-verb">Add</span> two notes</span></button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-3">
+    <h2>You pick the winner</h2>
+    <div class="choices">
+      <button class="choice" data-hat="pink"><svg aria-hidden="true"><use href="#pink-hat"/></svg><b>Pink hat</b></button>
+      <button class="choice" data-hat="blue"><svg aria-hidden="true"><use href="#blue-hat"/></svg><b>Blue hat</b></button>
+      <button class="choice" data-hat="both"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#pink-hat" x="0" y="8" width="62" height="59"/><use href="#blue-hat" x="38" y="34" width="62" height="59"/></svg><b>Both</b></button>
+    </div>
+    <svg class="scene" viewBox="0 10 400 376" role="img" aria-label="The duck wears the hat you pick">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="winner-duck"><g transform="translate(70 53) scale(1.083)"><use href="#duck" y="-26" width="240" height="236"/><g class="pink-hat"><use href="#pink-hat" x="104" y="-30" width="76" height="72"/></g><g class="blue-hat"><use href="#blue-hat" x="104" y="-30" width="76" height="72"/></g></g></g></g>
+      <use href="#box-front"/>
+      <text class="box-word" x="203" y="325" translate="no">Repo</text>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+  </section>
+
+  <section id="card-4">
+    <h2>When does <span translate="no">Git</span> ask you?</h2>
+    <svg class="scene" viewBox="10 20 620 386" aria-hidden="true">
+      <use href="#duck" x="60" y="164" width="240" height="236"/>
+      <use href="#duck" x="350" y="164" width="240" height="236"/>
+      <g class="first-hat"><use href="#pink-hat" x="164" y="160" width="76" height="72"/></g>
+      <g class="second-hat"><use href="#blue-hat" x="454" y="160" width="76" height="72"/></g>
+      <text class="git-question" x="200" y="112">?</text>
+    </svg>
+    <div class="switch">
+      <button data-place="different" aria-pressed="false">Different places</button>
+      <button data-place="same" aria-pressed="false">Same place</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>Conflict! Is everything broken?</h2>
+    <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck wears-both"><g transform="translate(70 53) scale(1.083)"><use href="#duck" y="-26" width="240" height="236"/><g class="pink-hat"><use href="#pink-hat" x="104" y="-30" width="76" height="72"/></g><g class="blue-hat"><use href="#blue-hat" x="104" y="-30" width="76" height="72"/></g></g></g></g>
+      <use href="#box-front"/>
+      <text class="box-word" x="203" y="325" translate="no">Repo</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers side-by-side">
+      <button id="wrong-answer">Yes</button>
+      <button id="right-answer">No</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck with two hats">
+      <circle cx="200" cy="216" r="176"/>
+      <g class="happy-duck wears-both"><g transform="translate(59 128) scale(1.12)"><use href="#duck" y="-26" width="240" height="236"/><g class="pink-hat"><use href="#pink-hat" x="104" y="-30" width="76" height="72"/></g><g class="blue-hat"><use href="#blue-hat" x="104" y="-30" width="76" height="72"/></g></g></g>
+    </svg>
+    <h2>Conflict = <span translate="no">Git</span> asks you to choose</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../actions/index.html"><span>Next: What are <span translate="no">Actions</span>?</span></a>
+      <button id="play-again">Play again</button>
+    </div>
+    <small>This page is not made by GitHub.</small>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>

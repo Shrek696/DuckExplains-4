@@ -14,13 +14,13 @@
   2. Colors          all colors in one place
   3. Page + cards    one card fills the screen
   4. Text + buttons  the parts every card uses
-  5. Ducks           one duck, two ducks, your duck
+  5. Duck + box      the drawings
   6. Card 1 to 6     the look of each screen
   7. Home, dots, arrow
   8. Movement        the bouncing and shaking
   9. Phone on its side, and less movement
 
-  Try it: change --yellow to #ff8ad0 and reload the page.
+  Try it: change --ice to #ff5ce1 and reload the page.
 ==============================================================
 */
 
@@ -41,15 +41,16 @@
   color-scheme: dark;
   --black: #000;
   --white: #fff;
+  --ice: #a8e0ff;
   --yellow: #ffd91a;
-  --cyan: #3fd8ff;
-  --red: #ff4438;
   --blue: #3f8cff;
-  --pink: #ff8ad0;
+  --cyan: #3fd8ff;
   --grey: #24262d;
+  --light-grey: #b9bcc4;
+  --box: #cf8a48;
+  --box-light: #eab474;
+  --box-dark: #4a2810;
   --duck-color: var(--yellow);
-  --my-color: var(--yellow);
-  --my-hat: 0;
   --hat: 0;
 }
 
@@ -130,7 +131,7 @@ button,
   padding: 0 24px;
   border: 0;
   border-radius: 999px;
-  background: var(--yellow);
+  background: var(--ice);
   color: var(--black);
   font: 700 18px/1 Outfit, sans-serif;
   text-decoration: none;
@@ -146,7 +147,8 @@ button:active,
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+input:focus-visible {
   outline: 3px solid var(--cyan);
   outline-offset: 3px;
 }
@@ -161,165 +163,263 @@ a:focus-visible {
   transition: opacity .2s;
 }
 
-:root[data-paint="red"] { --my-color: var(--red); }
-:root[data-paint="blue"] { --my-color: var(--blue); }
-:root[data-paint="pink"] { --my-color: var(--pink); }
-:root[data-paint="white"] { --my-color: var(--white); }
-:root[data-hat="on"] { --my-hat: 1; }
-
-.my-duck {
-  --duck-color: var(--my-color);
-  --hat: var(--my-hat);
-}
-
-.duck {
+.scene {
   display: block;
-  width: 100%;
+  width: min(100%, 440px, 48vh);
   height: auto;
   overflow: visible;
 }
 
-.bob {
-  animation: bob 2.4s ease-in-out infinite;
+.box-side { fill: var(--box); }
+.box-edge { fill: var(--box-light); }
+.box-inside { fill: var(--box-dark); }
+
+.box-word {
+  fill: var(--black);
+  font: 400 50px "Lilita One", Outfit, sans-serif;
+  text-anchor: middle;
 }
 
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 5vw, 56px);
-  width: min(100%, 560px, 86vh);
+.box-duck {
+  transition: transform .5s cubic-bezier(.2, 1.6, .4, 1) .08s;
 }
 
-.pair figure {
-  margin: 0;
+.box-lid {
+  opacity: 0;
+  transform: translate(190px, -300px) rotate(48deg);
+  transition: transform .5s ease-out, opacity .2s .3s;
 }
 
-.pair figcaption {
-  margin-top: 10px;
-  font-size: 18px;
-  font-weight: 700;
+.box-closed .box-duck {
+  transform: translateY(170px);
+  transition: transform .15s;
 }
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-
-button svg {
-  flex: none;
-  width: 22px;
-  height: 22px;
-}
-
-#card-1 {
-  justify-content: flex-start;
-  padding-top: calc(clamp(28px, 8vh, 80px) + env(safe-area-inset-top));
+.box-closed .box-lid {
+  opacity: 1;
+  transform: none;
+  transition: transform .25s ease-in;
 }
 
 #card-1 h1 {
-  color: var(--yellow);
-  font-size: clamp(64px, 19vw, 150px);
-  line-height: .9;
+  color: var(--ice);
+  font-size: clamp(44px, min(14vw, 11vh), 96px);
+  line-height: .95;
 }
 
-#card-1 h2 {
-  font-size: clamp(26px, 6vw, 40px);
+#surprise-folder {
+  width: min(100%, 440px, 46vh);
+  padding: 0;
+  border-radius: 24px;
+  background: none;
 }
 
-#flock {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
+#surprise-folder .scene {
   width: 100%;
-  height: 58%;
 }
 
-.big-duck {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: bob 2.6s ease-in-out infinite;
+.folder-closed #surprise-folder {
+  animation: shake-folder 1.5s ease-in-out infinite;
 }
 
-#copy {
-  transition: transform .5s cubic-bezier(.2, 1.5, .4, 1), opacity .2s;
+.hop .surprise-board {
+  animation: hop .4s ease-out;
 }
 
-#card-2:not(.done) #copy {
+.folder {
   opacity: 0;
-  transform: translateX(-115%) scale(.7);
+  transition: opacity .15s;
 }
 
-#card-2.done #fork-button {
-  visibility: hidden;
+.folder-closed .folder {
+  opacity: 1;
 }
 
-.color-button {
+.surprise-board {
+  transition: transform .5s cubic-bezier(.2, 1.6, .4, 1) .08s, opacity .1s .08s;
+}
+
+.folder-closed .surprise-board {
+  opacity: 0;
+  transform: translateY(70px);
+  transition: none;
+}
+
+#card-2 .scene {
+  width: min(100%, 420px, 42vh);
+}
+
+.new-note {
+  opacity: 0;
+  transform: translateY(-260px) rotate(-14deg);
+  transition: transform .15s ease-in, opacity .15s;
+}
+
+.has-note .new-note {
+  opacity: 1;
+  transform: none;
+  transition: transform .3s ease-out, opacity .1s;
+}
+
+#card-3 {
+  gap: clamp(8px, 2.4vh, 24px);
+}
+
+#card-3 .scene {
+  width: min(100%, 420px, 42vh);
+}
+
+.moving-note {
+  transition: transform .4s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+#card-3[data-step="1"] .moving-note {
+  transform: translateX(122px);
+}
+
+#card-3[data-step="2"] .moving-note {
+  transform: translateX(244px);
+}
+
+#card-3[data-step="1"] .changing-duck {
+  --duck-color: var(--blue);
+}
+
+#card-3[data-step="2"] .changing-duck {
+  --duck-color: var(--blue);
+  --hat: 1;
+}
+
+.note-mover {
+  width: min(100%, 420px);
+}
+
+#note-slider {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  border-radius: 999px;
+  background: linear-gradient(var(--grey), var(--grey)) center / 100% 16px no-repeat;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+#note-slider::-webkit-slider-runnable-track {
+  height: 56px;
+  background: none;
+}
+
+#note-slider::-moz-range-track {
+  height: 56px;
+  background: none;
+}
+
+#note-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
   width: 56px;
   height: 56px;
+  border: 8px solid var(--ice);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+#note-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  border: 8px solid var(--ice);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.step-names {
+  display: flex;
+  justify-content: space-between;
+}
+
+.step-names button {
+  width: 56px;
+  min-height: 44px;
   padding: 0;
-  border: 4px solid var(--black);
-  box-shadow: 0 0 0 3px #555;
+  background: none;
+  color: var(--light-grey);
 }
 
-.color-button[aria-pressed="true"] {
-  box-shadow: 0 0 0 4px var(--white);
+#card-3[data-step="0"] [data-step="0"],
+#card-3[data-step="1"] [data-step="1"],
+#card-3[data-step="2"] [data-step="2"] {
+  color: var(--ice);
 }
 
-.red { background: var(--red); }
-.blue { background: var(--blue); }
-.pink { background: var(--pink); }
-.white { background: var(--white); }
-
-.ask {
-  display: grid;
-  gap: 14px;
-  width: min(100%, 460px);
+#card-4 .scene {
+  width: min(100% + 12px, 600px, 66vh);
 }
 
-.ask + .ask {
-  margin-top: clamp(6px, 2vh, 20px);
+.code-place,
+.list-place {
+  transition: opacity .2s;
 }
 
-.ask b {
-  font: 400 clamp(24px, 6vw, 32px)/1.1 "Lilita One", Outfit, sans-serif;
+[data-place="projects"] .code-place,
+[data-place="repositories"] .list-place {
+  opacity: .25;
 }
 
-.ask .row {
-  flex-wrap: nowrap;
+[data-place="projects"] .list-place {
+  animation: hop .4s ease-out;
 }
 
-.ask button {
-  flex: 1;
-  min-height: 64px;
-  padding: 0 12px;
+.flying-code {
+  transition: transform .5s cubic-bezier(.2, 1.4, .4, 1) .15s, opacity .1s .15s;
+}
+
+.box-closed .flying-code {
+  opacity: 0;
+  transform: translateY(150px);
+  transition: none;
+}
+
+.switch {
+  display: flex;
+  gap: 6px;
+  width: min(100%, 360px);
+  padding: 6px;
+  border-radius: 999px;
   background: var(--grey);
+}
+
+.switch button {
+  flex: 1;
+  padding: 0 4px;
+  min-height: 56px;
+  background: none;
   color: var(--white);
   font-size: 20px;
 }
 
-.ask .right,
-.answers .right {
-  background: var(--yellow);
+.switch button[aria-pressed="true"] {
+  background: var(--ice);
   color: var(--black);
-}
-
-.ask .wrong {
-  animation: shake .3s;
 }
 
 #card-5 {
   gap: clamp(8px, 2vh, 24px);
 }
 
-#card-5 .pair {
-  width: min(100%, 440px, 50vh);
+#card-5 .scene {
+  width: min(100%, 440px, 38vh);
 }
 
-#card-5.done .red-later {
-  --duck-color: var(--red);
+.question-mark {
+  font-size: 66px;
+}
+
+#card-5.box-closed .repo-word,
+#card-5:not(.box-closed) .question-mark {
+  opacity: 0;
 }
 
 .answers {
@@ -334,24 +434,35 @@ button svg {
   color: var(--white);
 }
 
-#card-6 {
-  gap: clamp(8px, 2vh, 22px);
-  padding-bottom: calc(24px + env(safe-area-inset-bottom));
-  background: var(--yellow);
+.answers .right {
+  background: var(--ice);
   color: var(--black);
 }
 
-.last-duck {
-  --duck-color: var(--white);
-  width: min(66%, 300px, 32vh);
+.answers .wrong {
+  animation: shake .3s;
 }
 
-:root[data-paint] .last-duck {
-  --duck-color: var(--my-color);
+#card-6 {
+  gap: clamp(8px, 2vh, 22px);
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  background: var(--ice);
+  color: var(--black);
+}
+
+#card-6 .scene {
+  width: min(80%, 380px, 34vh);
 }
 
 #card-6 h2 {
-  font-size: clamp(38px, min(12vw, 10vh), 84px);
+  font-size: clamp(34px, min(11vw, 8.5vh), 76px);
+}
+
+.last-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
 #card-6 .big-link {
@@ -364,17 +475,9 @@ button svg {
   box-shadow: inset 0 0 0 3px var(--black);
 }
 
-#card-6 .small-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--black);
-  font-weight: 700;
-}
-
 #card-6 a:focus-visible,
 #card-6 button:focus-visible {
-  outline-color: var(--black);
+  outline-color: var(--white);
 }
 
 #card-6 small {
@@ -452,14 +555,28 @@ button svg {
   display: none;
 }
 
+.happy-duck {
+  animation: bob 1.2s ease-in-out infinite;
+}
+
 @keyframes bob {
-  50% { transform: translateY(-8px) rotate(-3deg); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes hop {
+  40% { transform: translateY(-36px); }
 }
 
 @keyframes shake {
   25% { transform: translateX(-8px); }
   50% { transform: translateX(8px); }
   75% { transform: translateX(-5px); }
+}
+
+@keyframes shake-folder {
+  0%, 45%, 100% { transform: none; }
+  8%, 24% { transform: translateX(-7px) rotate(-3deg); }
+  16%, 32% { transform: translateX(7px) rotate(3deg); }
 }
 
 @media (max-height: 499px) and (orientation: landscape) {
@@ -479,24 +596,12 @@ button svg {
     grid-template-columns: 1fr 1fr;
   }
 
-  #card-1 h1 {
-    font-size: 88px;
+  #card-5 .scene {
+    width: 44vh;
   }
 
-  .big-duck {
-    scale: .6;
-  }
-
-  #card-3 .pair {
-    width: 76vh;
-  }
-
-  #card-4 .ask + .ask {
-    margin-top: 0;
-  }
-
-  #card-4 .ask {
-    gap: 8px;
+  #card-6 .scene {
+    width: 32vh;
   }
 }
 

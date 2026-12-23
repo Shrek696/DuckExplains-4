@@ -20,7 +20,7 @@
   8. Movement        the bouncing and shaking
   9. Phone on its side, and less movement
 
-  Try it: change --orange to #ff3d7f and reload the page.
+  Try it: change --magenta to #3fd8ff and reload the page.
 ==============================================================
 */
 
@@ -41,12 +41,10 @@
   color-scheme: dark;
   --black: #000;
   --white: #fff;
-  --orange: #ff8a1f;
+  --magenta: #ff5ce1;
   --yellow: #ffd91a;
   --blue: #3f8cff;
   --cyan: #3fd8ff;
-  --red: #ff4438;
-  --pink: #ff8ad0;
   --green: #4fdc6b;
   --purple: #b07cff;
   --grey: #24262d;
@@ -55,7 +53,6 @@
   --box-light: #eab474;
   --box-dark: #4a2810;
   --duck-color: var(--yellow);
-  --hat: 0;
 }
 
 * {
@@ -135,7 +132,7 @@ button,
   padding: 0 24px;
   border: 0;
   border-radius: 999px;
-  background: var(--orange);
+  background: var(--magenta);
   color: var(--black);
   font: 700 18px/1 Outfit, sans-serif;
   text-decoration: none;
@@ -151,8 +148,7 @@ button:active,
 }
 
 button:focus-visible,
-a:focus-visible,
-input:focus-visible {
+a:focus-visible {
   outline: 3px solid var(--cyan);
   outline-offset: 3px;
 }
@@ -162,15 +158,7 @@ input:focus-visible {
   transition: fill .25s;
 }
 
-.duck-hat {
-  opacity: var(--hat);
-  transition: opacity .2s;
-}
-
-.paint-pink { --duck-color: var(--pink); }
 .paint-green { --duck-color: var(--green); }
-.paint-white { --duck-color: var(--white); }
-.paint-red { --duck-color: var(--red); }
 .paint-blue { --duck-color: var(--blue); }
 .paint-purple { --duck-color: var(--purple); }
 
@@ -191,7 +179,7 @@ input:focus-visible {
   text-anchor: middle;
 }
 
-.box-duck {
+.box-page {
   transition: transform .5s cubic-bezier(.2, 1.6, .4, 1) .08s;
 }
 
@@ -201,8 +189,8 @@ input:focus-visible {
   transition: transform .5s ease-out, opacity .2s .3s;
 }
 
-.box-closed .box-duck {
-  transform: translateY(170px);
+.box-closed .box-page {
+  transform: translateY(184px);
   transition: transform .15s;
 }
 
@@ -213,7 +201,7 @@ input:focus-visible {
 }
 
 #card-1 h1 {
-  color: var(--orange);
+  color: var(--magenta);
   font-size: clamp(44px, min(14vw, 11vh), 96px);
   line-height: .95;
 }
@@ -233,24 +221,65 @@ input:focus-visible {
   animation: shake-box 1.5s ease-in-out infinite;
 }
 
-.question-mark {
-  font-size: 66px;
-}
-
-#card-1.box-closed .repo-word,
-#card-1:not(.box-closed) .question-mark {
-  opacity: 0;
-}
-
-.box-button.hop .box-duck {
+.box-button.hop .box-page {
   animation: hop .4s ease-out;
 }
 
-#card-2 {
+#card-2 .scene {
+  width: min(100%, 420px, 42vh);
+}
+
+.new-page {
+  opacity: .3;
+  transition: opacity .2s;
+}
+
+.is-live .new-page {
+  opacity: 1;
+}
+
+.is-live .new-page.hop {
+  animation: hop .4s ease-out;
+}
+
+.live-sign {
+  opacity: 0;
+  transform: translateY(-60px);
+  transition: transform .4s cubic-bezier(.2, 1.6, .4, 1), opacity .1s;
+}
+
+.is-live .live-sign {
+  opacity: 1;
+  transform: none;
+}
+
+.live-word {
+  fill: var(--black);
+  font: 400 34px "Lilita One", Outfit, sans-serif;
+  text-anchor: middle;
+}
+
+.visitor {
+  opacity: 0;
+  transform: translateY(70px);
+  transition: transform .15s, opacity .15s;
+}
+
+.is-live .visitor,
+[data-side="page"] .visitor {
+  opacity: 1;
+  transform: none;
+  transition: transform .45s cubic-bezier(.2, 1.7, .4, 1) .16s, opacity .1s .16s;
+}
+
+.is-live .paint-green { transition-delay: .3s; }
+.is-live .paint-purple { transition-delay: .24s; }
+
+#card-3 {
   gap: clamp(8px, 2vh, 20px);
 }
 
-#card-2 .scene {
+#card-3 .scene {
   width: min(82%, 380px, 36vh);
 }
 
@@ -312,139 +341,38 @@ input:focus-visible {
   animation: bounce .5s ease-out;
 }
 
-#card-3 {
-  gap: clamp(8px, 2.4vh, 24px);
-}
-
-#card-3 .scene {
-  width: min(100%, 420px, 42vh);
-}
-
-#card-3[data-version="1"] .changing-duck {
-  --duck-color: var(--blue);
-}
-
-#card-3[data-version="2"] .changing-duck {
-  --duck-color: var(--blue);
-  --hat: 1;
-}
-
-.time-machine {
-  width: min(100%, 420px);
-}
-
-#time-slider {
-  display: block;
-  width: 100%;
-  height: 56px;
-  margin: 0;
-  border-radius: 999px;
-  background: linear-gradient(var(--grey), var(--grey)) center / 100% 16px no-repeat;
-  -webkit-appearance: none;
-  appearance: none;
-  touch-action: pan-y;
-  cursor: grab;
-}
-
-#time-slider::-webkit-slider-runnable-track {
-  height: 56px;
-  background: none;
-}
-
-#time-slider::-moz-range-track {
-  height: 56px;
-  background: none;
-}
-
-#time-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 56px;
-  height: 56px;
-  border: 8px solid var(--orange);
-  border-radius: 50%;
-  background: var(--white);
-}
-
-#time-slider::-moz-range-thumb {
-  box-sizing: border-box;
-  width: 56px;
-  height: 56px;
-  border: 8px solid var(--orange);
-  border-radius: 50%;
-  background: var(--white);
-}
-
-.time-names {
-  display: flex;
-  justify-content: space-between;
-}
-
-.time-names button {
-  width: 56px;
-  min-height: 44px;
-  padding: 0;
-  background: none;
-  color: var(--light-grey);
-}
-
-#card-3[data-version="0"] [data-version="0"],
-#card-3[data-version="1"] [data-version="1"],
-#card-3[data-version="2"] [data-version="2"] {
-  color: var(--orange);
-}
-
 #card-4 .scene {
   width: min(100% + 12px, 600px, 66vh);
 }
 
-.visitor {
+.flying-thing {
+  transition: transform .5s cubic-bezier(.2, 1.4, .4, 1) .15s, opacity .1s .15s;
+}
+
+.box-closed .flying-thing {
+  opacity: 0;
+  transform: translateY(170px);
+  transition: none;
+}
+
+.files-box {
+  transition: opacity .15s;
+}
+
+[data-side="page"] .files-box {
+  opacity: 0;
+}
+
+.open-page {
   opacity: 0;
   transform: translateY(70px);
   transition: transform .15s, opacity .15s;
 }
 
-[data-audience="public"] .visitor {
+[data-side="page"] .open-page {
   opacity: 1;
   transform: none;
-  transition: transform .45s cubic-bezier(.2, 1.7, .4, 1), opacity .1s;
-}
-
-[data-audience="public"] .paint-red,
-[data-audience="public"] .paint-blue { transition-delay: .08s; }
-[data-audience="public"] .paint-pink,
-[data-audience="public"] .paint-purple { transition-delay: .16s; }
-
-[data-audience="private"] .box-duck {
-  transform: translateY(170px);
-  transition: transform .15s;
-}
-
-[data-audience="private"] .box-lid {
-  opacity: 1;
-  transform: none;
-  transition: transform .25s ease-in;
-}
-
-[data-audience="private"] .box-word {
-  opacity: 0;
-}
-
-.lock {
-  opacity: 0;
-}
-
-.lock-loop {
-  transform: translateY(-30px);
-}
-
-[data-audience="private"] .lock {
-  opacity: 1;
-  transition: opacity .1s .2s;
-}
-
-[data-audience="private"] .lock-loop {
-  transform: none;
-  transition: transform .15s ease-in .45s;
+  transition: transform .45s cubic-bezier(.2, 1.6, .4, 1), opacity .1s;
 }
 
 .switch {
@@ -465,7 +393,7 @@ input:focus-visible {
 }
 
 .switch button[aria-pressed="true"] {
-  background: var(--orange);
+  background: var(--magenta);
   color: var(--black);
 }
 
@@ -477,13 +405,21 @@ input:focus-visible {
   width: min(100%, 440px, 38vh);
 }
 
-.flying-thing {
+.late-page {
   transition: transform .5s cubic-bezier(.2, 1.4, .4, 1) .15s, opacity .1s .15s;
 }
 
-.box-closed .flying-thing {
+.empty-page {
+  transition: opacity .1s .25s;
+}
+
+#card-5:not(.page-missing) .empty-page {
   opacity: 0;
-  transform: translateY(150px);
+}
+
+.page-missing .late-page {
+  opacity: 0;
+  transform: translateY(70px);
   transition: none;
 }
 
@@ -500,7 +436,7 @@ input:focus-visible {
 }
 
 .answers .right {
-  background: var(--orange);
+  background: var(--magenta);
   color: var(--black);
 }
 
@@ -509,12 +445,9 @@ input:focus-visible {
 }
 
 #card-6 {
-  --box: #8f4a1c;
-  --box-light: #c9793a;
-  --box-dark: #3a1a06;
   gap: clamp(8px, 2vh, 22px);
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
-  background: var(--orange);
+  background: var(--magenta);
   color: var(--black);
 }
 
@@ -546,14 +479,6 @@ input:focus-visible {
 #card-6 a:focus-visible,
 #card-6 button:focus-visible {
   outline-color: var(--white);
-}
-
-.small-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--black);
-  font-weight: 700;
 }
 
 #card-6 small {
@@ -631,7 +556,7 @@ input:focus-visible {
   display: none;
 }
 
-.happy-duck {
+.happy-page {
   animation: bob 1.2s ease-in-out infinite;
 }
 
@@ -683,7 +608,7 @@ input:focus-visible {
     width: 18vh;
   }
 
-  #card-2 .scene {
+  #card-3 .scene {
     width: 32vh;
   }
 

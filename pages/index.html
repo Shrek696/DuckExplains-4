@@ -12,26 +12,26 @@
 
   In this file, from top to bottom:
   1. Page info     the title, and where the look and taps live
-  2. Drawings      the duck, the box and the three things
+  2. Drawings      the duck, the box, the web page and the things
   3. Home button   the way back to the start page
-  4. Card 1        What's in the box?
-  5. Card 2        A whole project
-  6. Card 3        It remembers changes
-  7. Card 4        Who can see it?
-  8. Card 5        What can a repo hold?
-  9. Card 6        Repo = a box for one project
+  4. Card 1        Your repo can be a website!
+  5. Card 2        GitHub Pages = a free website
+  6. Card 3        What can you put there?
+  7. Card 4        Repo or page?
+  8. Card 5        Your page isn't there yet. What now?
+  9. Card 6        GitHub Pages = a free website
   10. Dots + arrow where you are, and the next card
 
-  Try it: change "What's in the box?" and reload the page.
+  Try it: change "What can you put there?" and reload the page.
 ==============================================================
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="What is a repo? Open the box and find out in about 30 seconds.">
+  <meta name="description" content="What is GitHub Pages? Open the box and find out in about 30 seconds.">
   <meta name="theme-color" content="#000000">
-  <title>What is a repo?</title>
+  <title>What is GitHub Pages?</title>
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -49,11 +49,6 @@
       <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
       <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
       <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
-      <g class="duck-hat">
-        <path d="M112 38L140 -20L170 34C152 26 130 28 112 38Z" fill="#ff3d7f"/>
-        <path d="M124 14L158 12M132 -4L149 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="140" cy="-19" r="8" fill="#fff"/>
-      </g>
     </symbol>
 
     <g id="box-back">
@@ -74,22 +69,38 @@
     </g>
     <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
 
+    <symbol id="web-page" viewBox="0 0 100 100">
+      <rect x="4" y="8" width="92" height="84" rx="10" fill="#fff"/>
+      <path d="M4 28V18Q4 8 14 8H86Q96 8 96 18V28Z" fill="#b9bcc4"/>
+      <circle cx="15" cy="18" r="4" fill="#ff4438"/>
+      <circle cx="27" cy="18" r="4" fill="#ffd91a"/>
+      <circle cx="39" cy="18" r="4" fill="#4fdc6b"/>
+      <rect x="12" y="36" width="76" height="12" rx="5" fill="#ff5ce1"/>
+      <path d="M15 60H42M15 70H42M15 80H33" stroke="#b9bcc4" stroke-width="5" stroke-linecap="round"/>
+      <use href="#duck" x="48" y="51" width="38" height="37.4"/>
+    </symbol>
     <symbol id="code" viewBox="0 0 100 100">
       <rect x="4" y="12" width="92" height="76" rx="12" fill="#3f8cff"/>
       <path d="M4 32V24Q4 12 16 12H84Q96 12 96 24V32Z" fill="#fff" opacity=".45"/>
       <path d="M34 46L20 60L34 74M66 46L80 60L66 74M55 43L45 77" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
-    <symbol id="images" viewBox="0 0 100 100">
+    <symbol id="pictures" viewBox="0 0 100 100">
       <rect x="4" y="12" width="92" height="76" rx="12" fill="#fff"/>
       <rect x="13" y="21" width="74" height="58" rx="5" fill="#3fd8ff"/>
       <circle cx="68" cy="37" r="9" fill="#ffd91a"/>
       <path d="M13 74L37 42L56 66L66 55L87 76Q86 79 82 79H18Q13 79 13 74Z" fill="#ff3d7f"/>
     </symbol>
-    <symbol id="readme" viewBox="0 0 100 100">
+    <symbol id="text" viewBox="0 0 100 100">
       <path d="M26 4H62L84 26V88Q84 96 76 96H26Q18 96 18 88V12Q18 4 26 4Z" fill="#fff"/>
       <path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/>
-      <path d="M31 40H60" stroke="#ff8a1f" stroke-width="10" stroke-linecap="round"/>
+      <path d="M31 40H60" stroke="#ff5ce1" stroke-width="10" stroke-linecap="round"/>
       <path d="M30 58H71M30 70H71M30 82H54" stroke="#b9bcc4" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="game" viewBox="0 0 100 100">
+      <path d="M28 24H72Q90 24 94 46L98 72Q98 86 86 86Q78 86 72 76L68 70H32L28 76Q22 86 14 86Q2 86 2 72L6 46Q10 24 28 24Z" fill="#b07cff"/>
+      <path d="M30 36V58M19 47H41" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="66" cy="54" r="7" fill="#ffd91a"/>
+      <circle cx="79" cy="42" r="7" fill="#4fdc6b"/>
     </symbol>
   </defs>
 </svg>
@@ -98,125 +109,113 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
 </a>
 
-<main id="feed" tabindex="0" aria-label="Lesson: what is a repo?">
+<main id="feed" tabindex="0" aria-label="Lesson: what is GitHub Pages?">
 
   <section id="card-1" class="box-closed">
-    <h1>What’s in the box?</h1>
+    <h1>Your <span translate="no">repo</span> can be a website!</h1>
     <button id="surprise-box" class="box-button" aria-label="Open the box">
       <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
         <use href="#box-back"/>
-        <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
-        <use href="#box-front"/>
-        <text class="box-word question-mark" x="203" y="330">?</text>
-        <text class="box-word repo-word" x="203" y="325" translate="no">Repo</text>
-        <g class="box-lid"><use href="#box-lid"/></g>
-      </svg>
-    </button>
-    <p id="card-1-text" aria-live="polite">Tap it</p>
-  </section>
-
-  <section id="card-2">
-    <h2>A whole project</h2>
-    <div class="things">
-      <button class="thing"><svg aria-hidden="true"><use href="#code"/></svg><b>Code</b></button>
-      <button class="thing"><svg aria-hidden="true"><use href="#images"/></svg><b>Images</b></button>
-      <button class="thing"><svg aria-hidden="true"><use href="#readme"/></svg><b>README</b><small>Read this first</small></button>
-    </div>
-    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="The duck in the box">
-      <use href="#box-back"/>
-      <g clip-path="url(#box-walls)"><use href="#duck" x="70" y="25" width="260" height="256"/></g>
-      <use href="#box-front"/>
-      <text class="box-word" x="203" y="325" translate="no">Repo</text>
-    </svg>
-    <p id="card-2-text" aria-live="polite">Tap all three</p>
-  </section>
-
-  <section id="card-3" data-version="0">
-    <h2>It remembers changes</h2>
-    <svg class="scene" viewBox="0 10 400 376" role="img" aria-label="The duck changes when you drag">
-      <use href="#box-back"/>
-      <g clip-path="url(#box-walls)"><use class="changing-duck" href="#duck" x="70" y="25" width="260" height="256"/></g>
-      <use href="#box-front"/>
-      <text class="box-word" x="203" y="325" translate="no">Repo</text>
-    </svg>
-    <div class="time-machine">
-      <input id="time-slider" type="range" min="0" max="2" step="1" value="0" aria-label="Pick a version" aria-valuetext="First">
-      <div class="time-names">
-        <button data-version="0">First</button>
-        <button data-version="1">Then</button>
-        <button data-version="2">Now</button>
-      </div>
-    </div>
-    <p id="card-3-text" aria-live="polite">Drag it</p>
-  </section>
-
-  <section id="card-4">
-    <h2>Who can see it?</h2>
-    <svg class="scene" viewBox="10 20 620 386" aria-hidden="true">
-      <g class="visitor paint-pink"><use href="#duck" x="105" y="28" width="125" height="123"/></g>
-      <g class="visitor paint-green"><use href="#duck" x="42" y="112" width="150" height="147"/></g>
-      <g transform="translate(640 0) scale(-1 1)">
-        <g class="visitor paint-white"><use href="#duck" x="105" y="28" width="125" height="123"/></g>
-        <g class="visitor paint-red"><use href="#duck" x="42" y="112" width="150" height="147"/></g>
-      </g>
-      <g transform="translate(120 20)">
-        <use href="#box-back"/>
-        <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+        <g clip-path="url(#box-walls)"><g class="box-page"><use href="#web-page" x="70" y="4" width="260" height="260"/></g></g>
         <use href="#box-front"/>
         <text class="box-word" x="203" y="325" translate="no">Repo</text>
         <g class="box-lid"><use href="#box-lid"/></g>
-        <g class="lock">
-          <path class="lock-loop" d="M170 300V268A30 30 0 0 1 230 268V300" fill="none" stroke="#fff" stroke-width="14"/>
-          <rect x="150" y="288" width="100" height="78" rx="14" fill="#ffd91a"/>
-          <path d="M200 318V338" stroke="#000" stroke-width="13" stroke-linecap="round"/>
-        </g>
+      </svg>
+    </button>
+    <p aria-live="polite">Tap it</p>
+  </section>
+
+  <section id="card-2">
+    <h2><span translate="no">GitHub Pages</span> = a free website</h2>
+    <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
+      <g class="new-page"><use href="#web-page" x="50" y="4" width="300" height="300"/></g>
+      <g class="live-sign">
+        <rect x="206" y="8" width="116" height="48" rx="24" fill="#4fdc6b"/>
+        <text class="live-word" x="264" y="43">Live</text>
       </g>
+      <g class="visitor paint-green"><use href="#duck" x="125" y="252" width="136" height="134"/></g>
+      <g class="visitor paint-blue"><use href="#duck" x="-6" y="222" width="166" height="163"/></g>
+      <g transform="translate(400 0) scale(-1 1)">
+        <g class="visitor paint-purple"><use href="#duck" x="-6" y="222" width="166" height="163"/></g>
+      </g>
+    </svg>
+    <button id="publish-button">Publish</button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-3">
+    <h2>What can you put there?</h2>
+    <div class="things">
+      <button class="thing"><svg aria-hidden="true"><use href="#text"/></svg><b>Text</b></button>
+      <button class="thing"><svg aria-hidden="true"><use href="#pictures"/></svg><b>Pictures</b></button>
+      <button class="thing"><svg aria-hidden="true"><use href="#game"/></svg><b>Small games</b></button>
+    </div>
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A web page with the duck">
+      <use href="#web-page" x="15" y="43" width="370" height="370"/>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+  </section>
+
+  <section id="card-4" class="box-closed">
+    <h2><span translate="no">Repo</span> or page?</h2>
+    <svg class="scene" viewBox="10 20 620 386" aria-hidden="true">
+      <g class="files-box" transform="translate(120 20)">
+        <use href="#box-back"/>
+        <g clip-path="url(#box-walls)">
+          <g class="flying-thing"><use href="#text" x="141" y="76" width="118" height="118"/></g>
+          <g class="flying-thing"><use href="#code" x="52" y="128" width="118" height="118"/></g>
+          <g class="flying-thing"><use href="#pictures" x="230" y="128" width="118" height="118"/></g>
+        </g>
+        <use href="#box-front"/>
+        <text class="box-word" x="203" y="325" translate="no">Repo</text>
+        <g class="box-lid"><use href="#box-lid"/></g>
+      </g>
+      <g class="open-page"><use href="#web-page" x="130" y="8" width="380" height="380"/></g>
       <g class="visitor paint-blue"><use href="#duck" x="0" y="222" width="180" height="177"/></g>
       <g transform="translate(640 0) scale(-1 1)">
         <g class="visitor paint-purple"><use href="#duck" x="0" y="222" width="180" height="177"/></g>
       </g>
     </svg>
     <div class="switch">
-      <button data-audience="public" aria-pressed="false">Public</button>
-      <button data-audience="private" aria-pressed="false">Private</button>
+      <button data-side="repo" aria-pressed="false" translate="no">Repo</button>
+      <button data-side="page" aria-pressed="false">Page</button>
     </div>
-    <p id="card-4-text" aria-live="polite"></p>
+    <p aria-live="polite"></p>
   </section>
 
-  <section id="card-5" class="box-closed">
-    <h2>What can a <span translate="no">repo</span> hold?</h2>
+  <section id="card-5" class="page-missing">
+    <h2>Your page isn’t there yet. What now?</h2>
     <svg class="scene" viewBox="-40 -40 480 426" aria-hidden="true">
-      <use href="#box-back"/>
-      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
-      <g class="flying-thing"><use href="#code" x="-30" y="76" width="118" height="118"/></g>
-      <g class="flying-thing"><use href="#readme" x="66" y="-36" width="118" height="118"/></g>
-      <g class="flying-thing"><use href="#images" x="314" y="66" width="118" height="118"/></g>
-      <use href="#box-front"/>
-      <text class="box-word" x="203" y="325" translate="no">Repo</text>
-      <g class="box-lid"><use href="#box-lid"/></g>
+      <g class="empty-page">
+        <rect x="38" y="-20" width="386" height="352" rx="40" fill="#24262d"/>
+        <circle cx="152" cy="130" r="18" fill="#b9bcc4"/>
+        <circle cx="231" cy="130" r="18" fill="#b9bcc4"/>
+        <circle cx="310" cy="130" r="18" fill="#b9bcc4"/>
+      </g>
+      <g class="late-page"><use href="#web-page" x="21" y="-54" width="420" height="420"/></g>
+      <use href="#duck" x="-40" y="190" width="200" height="197"/>
     </svg>
     <div class="answers">
-      <button id="wrong-answer">Only code</button>
-      <button id="right-answer">Code, images, text</button>
+      <button id="wrong-answer">Delete everything</button>
+      <button id="right-answer">Wait a few minutes</button>
     </div>
-    <p id="card-5-text" aria-live="polite"></p>
+    <p aria-live="polite"></p>
   </section>
 
   <section id="card-6">
-    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
-      <circle cx="200" cy="216" r="176"/>
+    <svg class="scene" viewBox="0 30 400 356" role="img" aria-label="A happy web page in its box">
+      <circle cx="200" cy="208" r="176"/>
       <use href="#box-back"/>
-      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <g clip-path="url(#box-walls)"><g class="happy-page"><use href="#web-page" x="76" y="22" width="248" height="248"/></g></g>
       <use href="#box-front"/>
       <text class="box-word" x="203" y="325" translate="no">Repo</text>
     </svg>
-    <h2><span translate="no">Repo</span> = a box for one project</h2>
+    <h2><span translate="no">GitHub Pages</span> = a free website</h2>
     <div class="last-buttons">
-      <a class="big-link" href="../fork/index.html"><span>Next: What is a <span translate="no">fork</span>?</span></a>
+      <a class="big-link" href="../projects/index.html"><span>Next: What are <span translate="no">Projects</span>?</span></a>
       <button id="play-again">Play again</button>
     </div>
-    <a class="small-link" href="https://github.com/BurntSushi/ripgrep">See a real one</a>
-    <small><span translate="no">Repo</span> is short for repository. This page is not made by GitHub.</small>
+    <small>Free for public <span translate="no">repos</span>. This page is not made by GitHub.</small>
   </section>
 
 </main>

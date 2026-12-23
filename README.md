@@ -1,17 +1,26 @@
-![DuckExplains: GitHub for TikTok brains](assets/readme/banner.svg)
+![DuckExplains: GitHub for TikTok brains 4](assets/readme/banner.svg)
 
-## 👉 [Start here](https://shrek696.github.io/DuckExplains/)
+## 👉 [Start here](https://shrek696.github.io/DuckExplains-4/)
 
-Tap. Swipe. Done in about 30 seconds.
+Tap. Swipe. Each lesson takes about 30 seconds.
+
+## What is this?
+
+Five tiny lessons about the GitHub words that look scary.
+Robots, conflicts and free websites.
+No long texts. You tap, and the duck shows you.
+
+## Who is it for?
+
+- You have a repo and wonder what all the tabs do
+- You saw a red cross and got scared
+- You hate reading long guides
+
+Already a pro? Send it to a friend who isn't.
 
 ## Why?
 
-Many people can't stand long texts.
-They like colors, short words and fast things.
-
 GitHub was hard for me too.
-What is a repo? What is a fork?
-
 So I make these lessons to understand it myself.
 AI helps me build them.
 If they help you too, use them. They're free.
@@ -20,17 +29,29 @@ If they help you too, use them. They're free.
 
 | 1. Tap | 2. See what happens | 3. Get it |
 |---|---|---|
-| ![A closed box to tap](assets/readme/step1.png) | ![The duck jumps out](assets/readme/step2.png) | ![Repo = a box for one project](assets/readme/step3.png) |
+| ![A closed repo box to tap](assets/readme/step1.png) | ![A web page with a duck pops up from the box](assets/readme/step2.png) | ![GitHub Pages = a free website](assets/readme/step3.png) |
 
 ## Don't want to click? Here's the short version
 
-**Repo** = a box for one project
+**GitHub Pages** = a free website
 
-![A duck in a box with code, images and a README](assets/readme/repo.png)
+![Three ducks look at a web page that is live](assets/readme/pages.png)
 
-**Fork** = your own copy
+**Project** = a to-do board
 
-![A yellow duck and a blue copy of it](assets/readme/fork.png)
+![A duck next to a board with a new note on it](assets/readme/projects.png)
+
+**Push** = send. **Pull** = get.
+
+![A duck goes from the computer to the cloud](assets/readme/push-pull.png)
+
+**Conflict** = Git asks you to choose
+
+![A duck in a repo box wears a pink and a blue hat](assets/readme/conflict.png)
+
+**Actions** = a robot that does jobs
+
+![A duck pushes code and the robot starts working](assets/readme/actions.png)
 
 ## Works on
 
@@ -48,15 +69,20 @@ In any modern browser. Nothing to download.
 
 ## Lessons
 
-- [x] [What is a repo?](https://shrek696.github.io/DuckExplains/repo/)
-- [x] [What is a fork?](https://shrek696.github.io/DuckExplains/fork/)
-- [x] [What is a star?](https://shrek696.github.io/DuckExplains/star/)
-- [x] [What is a README?](https://shrek696.github.io/DuckExplains/readme/)
-- [x] [What is a commit?](https://shrek696.github.io/DuckExplains/commit/)
+- [x] [What is GitHub Pages?](https://shrek696.github.io/DuckExplains-4/pages/)
+- [x] [What are Projects?](https://shrek696.github.io/DuckExplains-4/projects/)
+- [x] [What is push and pull?](https://shrek696.github.io/DuckExplains-4/push-pull/)
+- [x] [What is a merge conflict?](https://shrek696.github.io/DuckExplains-4/conflict/)
+- [x] [What are Actions?](https://shrek696.github.io/DuckExplains-4/actions/)
 
-Next: [Part 2 of DuckExplains](https://shrek696.github.io/DuckExplains-2/)
+## The other parts
 
-Then: [Part 3 of DuckExplains](https://shrek696.github.io/DuckExplains-3/)
+- [Part 1](https://shrek696.github.io/DuckExplains/): repo, fork, star, README
+  and commit
+- [Part 2](https://shrek696.github.io/DuckExplains-2/): Git, download, issue,
+  branch and pull request
+- [Part 3](https://shrek696.github.io/DuckExplains-3/): open source, license,
+  clone, green squares and secrets
 
 ---
 

@@ -13,15 +13,15 @@
   1. Find things     get the parts we need from index.html
   2. Move            swipe, arrow button and arrow keys
   3. Helpers         write text and replay a movement
-  4. Card 1          answer the yelling file
-  5. Card 2          put a README on the box
-  6. Card 3          show the lines on the paper
-  7. Card 4          scroll the page down and up
+  4. Card 1          open the box
+  5. Card 2          publish the page
+  6. Card 3          show the name of each thing
+  7. Card 4          repo or page
   8. Card 5          right or wrong answer
   9. Card 6          play again
   10. Start          show the first card
 
-  Try it: change "Huh?" to "Quack?" and reload the page.
+  Try it: change "It’s live!" to "Quack!" and reload the page.
 ==============================================================
 */
 
@@ -29,15 +29,15 @@ const feed = document.querySelector("#feed");
 const cards = [...document.querySelectorAll("section")];
 const dots = [...document.querySelectorAll("#dots i")];
 const nextButton = document.querySelector("#next-button");
-const yellingFile = document.querySelector("#yelling-file");
-const noteButton = document.querySelector("#note-button");
-const noteVerb = document.querySelector("#note-verb");
-const paperLines = [...document.querySelectorAll(".paper-line")];
-const scrollButton = document.querySelector("#scroll-button");
+const surpriseBox = document.querySelector("#surprise-box");
+const publishButton = document.querySelector("#publish-button");
+const newPage = document.querySelector(".new-page");
+const things = [...document.querySelectorAll(".thing")];
+const sideButtons = [...document.querySelectorAll(".switch button")];
 const wrongAnswer = document.querySelector("#wrong-answer");
 const rightAnswer = document.querySelector("#right-answer");
 const playAgainButton = document.querySelector("#play-again");
-const [yellCard, noteCard, paperCard, pageCard, questionCard] = cards;
+const [boxCard, publishCard, thingsCard, sideCard, questionCard] = cards;
 const wantsLessMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const firstTexts = cards.map((card) => card.querySelector("p")?.textContent);
 let currentCard = 0;
@@ -52,6 +52,7 @@ function goToCard(number) {
 
 function showCard(number) {
   currentCard = number;
+  cards[number].classList.add("seen");
   dots.forEach((dot, index) => dot.classList.toggle("on", index === number));
   nextButton.hidden = number === cards.length - 1;
   nextButton.classList.toggle("ready", cards[number].classList.contains("done"));
@@ -89,60 +90,54 @@ function replayMovement(element, className) {
   element.classList.add(className);
 }
 
-function hearFile() {
-  yellingFile.classList.add("heard");
-  replayMovement(yellingFile, "jump");
-  writeText(yellCard, "Read me. Get it?");
-  finishCard(yellCard);
+function openBox() {
+  if (!boxCard.classList.contains("box-closed")) {
+    replayMovement(surpriseBox, "hop");
+    return;
+  }
+  boxCard.classList.remove("box-closed");
+  surpriseBox.setAttribute("aria-label", "Make the page hop");
+  writeText(boxCard, "That’s GitHub Pages.");
+  finishCard(boxCard);
 }
 
-yellingFile.addEventListener("click", hearFile);
+surpriseBox.addEventListener("click", openBox);
 
-function setNote(hasNote) {
-  noteCard.classList.toggle("has-note", hasNote);
-  noteCard.classList.toggle("box-closed", !hasNote);
-  noteVerb.textContent = hasNote ? "Remove" : "Add";
+function publishPage() {
+  publishCard.classList.add("is-live");
+  replayMovement(newPage, "hop");
+  writeText(publishCard, "It’s live!");
+  finishCard(publishCard);
 }
 
-function tapNote() {
-  const hasNote = !noteCard.classList.contains("has-note");
-  setNote(hasNote);
-  writeText(noteCard, hasNote ? "Oh! A duck game." : "Huh?");
-  finishCard(noteCard);
-}
+publishButton.addEventListener("click", publishPage);
 
-noteButton.addEventListener("click", tapNote);
-
-function openLine(line) {
-  line.classList.add("open");
-  replayMovement(line, "jump");
-  if (paperLines.every((oneLine) => oneLine.classList.contains("open"))) {
-    writeText(paperCard, "Short is fine.");
-    finishCard(paperCard);
+function openThing(thing) {
+  thing.classList.add("open");
+  replayMovement(thing, "bounce");
+  if (things.every((oneThing) => oneThing.classList.contains("open"))) {
+    writeText(thingsCard, "All on your page.");
+    finishCard(thingsCard);
   }
 }
 
-paperLines.forEach((line) => line.addEventListener("click", () => openLine(line)));
+things.forEach((thing) => thing.addEventListener("click", () => openThing(thing)));
 
-function setScroll(isDown) {
-  pageCard.classList.toggle("scrolled", isDown);
-  scrollButton.textContent = isDown ? "Scroll up" : "Scroll down";
+function showSide(side) {
+  sideCard.classList.remove("box-closed");
+  sideCard.dataset.side = side;
+  sideButtons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.side === side));
+  writeText(sideCard, side === "repo" ? "The files behind it" : "What visitors see");
+  finishCard(sideCard);
 }
 
-function tapScroll() {
-  const isDown = !pageCard.classList.contains("scrolled");
-  setScroll(isDown);
-  writeText(pageCard, isDown ? "There it is!" : "");
-  finishCard(pageCard);
-}
-
-scrollButton.addEventListener("click", tapScroll);
+sideButtons.forEach((button) => button.addEventListener("click", () => showSide(button.dataset.side)));
 
 function answerQuestion(isRight) {
   if (!isRight) replayMovement(wrongAnswer, "wrong");
   rightAnswer.classList.add("right");
-  questionCard.classList.remove("box-closed");
-  writeText(questionCard, isRight ? "Right! Start there." : "Nope. README first.");
+  questionCard.classList.remove("page-missing");
+  writeText(questionCard, isRight ? "Right! It takes a moment." : "Nope. Just wait a bit.");
   finishCard(questionCard);
 }
 
@@ -151,14 +146,19 @@ rightAnswer.addEventListener("click", () => answerQuestion(true));
 
 function playAgain() {
   cards.forEach((card, index) => {
-    card.classList.remove("done");
+    card.classList.remove("done", "seen");
     if (firstTexts[index] !== undefined) writeText(card, firstTexts[index]);
   });
-  yellingFile.classList.remove("heard", "jump");
-  setNote(false);
-  paperLines.forEach((line) => line.classList.remove("open", "jump"));
-  setScroll(false);
-  questionCard.classList.add("box-closed");
+  boxCard.classList.add("box-closed");
+  publishCard.classList.remove("is-live");
+  newPage.classList.remove("hop");
+  sideCard.classList.add("box-closed");
+  questionCard.classList.add("page-missing");
+  surpriseBox.classList.remove("hop");
+  surpriseBox.setAttribute("aria-label", "Open the box");
+  things.forEach((thing) => thing.classList.remove("open", "bounce"));
+  delete sideCard.dataset.side;
+  sideButtons.forEach((button) => button.setAttribute("aria-pressed", false));
   wrongAnswer.classList.remove("wrong");
   rightAnswer.classList.remove("right");
   goToCard(0);

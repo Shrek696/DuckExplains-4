@@ -14,13 +14,13 @@
   2. Colors          all colors in one place
   3. Page + cards    one card fills the screen
   4. Text + buttons  the parts every card uses
-  5. Duck, star, box the drawings
+  5. Ducks           yellow, blue and party duck
   6. Card 1 to 6     the look of each screen
   7. Home, dots, arrow
-  8. Movement        the bouncing and flying
+  8. Movement        the bouncing and shaking
   9. Phone on its side, and less movement
 
-  Try it: change --pink to #3fd8ff and reload the page.
+  Try it: change --lemon to #3fd8ff and reload the page.
 ==============================================================
 */
 
@@ -41,19 +41,13 @@
   color-scheme: dark;
   --black: #000;
   --white: #fff;
+  --lemon: #fff04d;
   --yellow: #ffd91a;
   --blue: #3f8cff;
   --cyan: #3fd8ff;
-  --pink: #ff6ec7;
-  --green: #4fdc6b;
   --grey: #24262d;
-  --light-grey: #b9bcc4;
-  --box: #cf8a48;
-  --box-light: #eab474;
-  --box-dark: #4a2810;
   --duck-color: var(--yellow);
-  --star-fill: var(--grey);
-  --star-line: var(--pink);
+  --hat: 0;
 }
 
 * {
@@ -133,7 +127,7 @@ button,
   padding: 0 24px;
   border: 0;
   border-radius: 999px;
-  background: var(--pink);
+  background: var(--lemon);
   color: var(--black);
   font: 700 18px/1 Outfit, sans-serif;
   text-decoration: none;
@@ -159,13 +153,18 @@ a:focus-visible {
   transition: fill .25s;
 }
 
-.paint-blue { --duck-color: var(--blue); }
-.paint-green { --duck-color: var(--green); }
+.duck-hat {
+  opacity: var(--hat);
+  transition: opacity .2s;
+}
 
-.star-shape {
-  fill: var(--star-fill);
-  stroke: var(--star-line);
-  transition: fill .15s;
+.blue-duck {
+  --duck-color: var(--blue);
+}
+
+.party-duck {
+  --duck-color: var(--blue);
+  --hat: 1;
 }
 
 .scene {
@@ -175,207 +174,115 @@ a:focus-visible {
   overflow: visible;
 }
 
-.box-side { fill: var(--box); }
-.box-edge { fill: var(--box-light); }
-.box-inside { fill: var(--box-dark); }
-
-.box-duck {
-  transition: transform .5s cubic-bezier(.2, 1.6, .4, 1) .08s;
-}
-
-.box-lid {
-  opacity: 0;
-  transform: translate(190px, -300px) rotate(48deg);
-  transition: transform .5s ease-out, opacity .2s .3s;
-}
-
-.box-closed .box-duck {
-  transform: translateY(170px);
-  transition: transform .15s;
-}
-
-.box-closed .box-lid {
-  opacity: 1;
-  transform: none;
-  transition: transform .25s ease-in;
-}
-
-.box-star {
-  --star-fill: #ddd;
-  --star-line: #ddd;
-}
-
-.starred,
-.starred .box-star {
-  --star-fill: var(--pink);
-  --star-line: var(--pink);
-}
-
-#card-1 {
-  gap: clamp(6px, 1.6vh, 16px);
-}
-
 #card-1 h1 {
-  color: var(--pink);
-  font-size: clamp(64px, min(19vw, 15vh), 150px);
-  line-height: .9;
+  color: var(--lemon);
+  font-size: clamp(44px, min(14vw, 11vh), 96px);
+  line-height: .95;
 }
 
-#card-1 h2 {
-  font-size: clamp(26px, min(7vw, 6vh), 44px);
-}
-
-.star-button {
-  width: min(100%, 440px, 44vh);
+.scene-button {
+  width: min(100%, 440px, 46vh);
   padding: 0;
   border-radius: 24px;
   background: none;
 }
 
-.star-button .scene {
+.scene-button .scene {
   width: 100%;
 }
 
-.main-star {
+#card-1:not(.in-cloud) .scene-button {
+  animation: shake-scene 1.5s ease-in-out infinite;
+}
+
+.traveling-duck {
   transform-box: fill-box;
   transform-origin: 50% 50%;
-  animation: call-me 1.2s ease-in-out infinite;
+  transition: transform .5s cubic-bezier(.2, 1.4, .4, 1);
 }
 
-.starred .main-star {
-  animation: none;
+.in-cloud .traveling-duck {
+  transform: translateY(-166px) scale(1.25);
 }
 
-.pop .main-star {
-  animation: pop .5s ease-out;
+.jump .duck-jump {
+  animation: hop .4s ease-out;
 }
 
-.pop .star-duck {
-  animation: hop .45s ease-out;
-}
-
-.flying-stars {
-  opacity: 0;
-}
-
-.pop .flying-stars {
-  animation: fade .8s ease-in forwards;
-}
-
-.pop .flying-stars use {
-  animation: fly .8s ease-out forwards;
-}
-
-.flying-stars use:nth-child(1) { --fly: translate(-190px, -40px) rotate(-90deg); }
-.flying-stars use:nth-child(2) { --fly: translate(-150px, 90px) rotate(-60deg); }
-.flying-stars use:nth-child(3) { --fly: translate(-120px, -140px) rotate(-40deg); }
-.flying-stars use:nth-child(4) { --fly: translate(120px, -140px) rotate(40deg); }
-.flying-stars use:nth-child(5) { --fly: translate(150px, 90px) rotate(60deg); }
-.flying-stars use:nth-child(6) { --fly: translate(190px, -40px) rotate(90deg); }
-
-.projects,
-.saved-projects {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(8px, 3vw, 24px);
-}
-
-.projects {
-  width: min(100%, 480px, 60vh);
-}
-
-.project {
-  padding: 0;
-  border-radius: 16px;
-  background: none;
-}
-
-.mini-box {
-  display: block;
-  width: 100%;
-}
-
-.project.pop .mini-box {
-  animation: pop .4s ease-out;
-}
-
-.shelf {
-  width: min(100%, 480px, 60vh);
-  padding: 14px 16px;
-  border: 3px solid var(--pink);
-  border-radius: 24px;
-}
-
-.shelf b {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--pink);
-  font-size: 19px;
-}
-
-.saved-project {
-  --star-fill: var(--pink);
-  opacity: 0;
-  transform: translateY(-110%) scale(.6);
-  transition: transform .15s, opacity .15s;
-}
-
-.saved-project .box-star {
-  --star-fill: var(--pink);
-  --star-line: var(--pink);
-}
-
-.saved-project.saved {
-  opacity: 1;
-  transform: none;
-  transition: transform .45s cubic-bezier(.2, 1.4, .4, 1), opacity .1s;
-}
-
+#card-2 .scene,
 #card-3 .scene {
-  width: min(100%, 420px, 42vh);
+  width: min(100%, 440px, 46vh);
 }
 
-#star-switch {
-  min-width: 200px;
-  min-height: 64px;
-  background: var(--grey);
-  color: var(--white);
-  font-size: 22px;
+.pushed-duck {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform .5s cubic-bezier(.2, 1.4, .4, 1);
 }
 
-#star-switch svg {
-  flex: none;
-  width: 30px;
-  height: 30px;
+[data-pushes="1"] .pushed-duck:nth-of-type(-n+1),
+[data-pushes="2"] .pushed-duck:nth-of-type(-n+2),
+[data-pushes="3"] .pushed-duck:nth-of-type(-n+3) {
+  transform: translate(var(--spread, -24px), -144px) scale(1.4);
 }
 
-#switch-count {
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: var(--black);
-}
-
-#card-3.starred #star-switch {
-  --star-fill: var(--black);
-  --star-line: var(--black);
-  background: var(--pink);
-  color: var(--black);
-}
-
-#card-3.starred #switch-count {
-  color: var(--white);
-}
-
-.starred .box-duck {
-  animation: hop .45s ease-out;
-}
-
-.many-stars {
-  --star-fill: var(--pink);
-}
+.pushed-duck.blue-duck { --spread: 0px; }
+.pushed-duck.party-duck { --spread: 24px; }
 
 #card-4 .scene {
-  width: min(100%, 420px, 42vh);
+  width: min(100% + 12px, 600px, 66vh);
+}
+
+.way-arrow {
+  stroke: var(--lemon);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+[data-direction] .way-arrow {
+  opacity: 1;
+}
+
+[data-direction="pull"] .way-arrow {
+  transform: scaleX(-1);
+}
+
+.crossing-duck {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+[data-direction="push"] .crossing-duck {
+  transform: translateX(184px);
+  animation: cross-to-cloud .6s ease-in-out;
+}
+
+[data-direction="pull"] .crossing-duck {
+  transform: translateX(-187px) scaleX(-1);
+  animation: cross-to-computer .6s ease-in-out;
+}
+
+.switch {
+  display: flex;
+  gap: 6px;
+  width: min(100%, 360px);
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--grey);
+}
+
+.switch button {
+  flex: 1;
+  min-height: 56px;
+  background: none;
+  color: var(--white);
+  font-size: 20px;
+}
+
+.switch button[aria-pressed="true"] {
+  background: var(--lemon);
+  color: var(--black);
 }
 
 #card-5 {
@@ -384,6 +291,26 @@ a:focus-visible {
 
 #card-5 .scene {
   width: min(100%, 440px, 36vh);
+}
+
+.question-mark {
+  fill: var(--black);
+  font: 400 92px "Lilita One", Outfit, sans-serif;
+  text-anchor: middle;
+}
+
+.push-arrow {
+  stroke: var(--lemon);
+  opacity: 0;
+}
+
+.answered .question-mark {
+  opacity: 0;
+}
+
+.answered .push-arrow {
+  opacity: 1;
+  animation: bob 1s ease-in-out infinite;
 }
 
 .answers {
@@ -399,7 +326,7 @@ a:focus-visible {
 }
 
 .answers .right {
-  background: var(--pink);
+  background: var(--lemon);
   color: var(--black);
 }
 
@@ -407,14 +334,10 @@ a:focus-visible {
   animation: shake .3s;
 }
 
-.side-by-side {
-  grid-template-columns: 1fr 1fr;
-}
-
 #card-6 {
   gap: clamp(8px, 2vh, 22px);
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
-  background: var(--pink);
+  background: var(--lemon);
   color: var(--black);
 }
 
@@ -448,22 +371,10 @@ a:focus-visible {
   outline-color: var(--white);
 }
 
-.small-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--black);
-  font-weight: 700;
-}
-
 #card-6 small {
   max-width: 34em;
   font-size: 14px;
   line-height: 1.4;
-}
-
-.last-star {
-  --star-fill: var(--pink);
 }
 
 .home-button {
@@ -547,33 +458,24 @@ a:focus-visible {
   40% { transform: translateY(-36px); }
 }
 
-@keyframes bounce {
-  30% { transform: translateY(-22px) rotate(-8deg) scale(1.1); }
-  60% { transform: translateY(4px) rotate(5deg); }
-}
-
 @keyframes shake {
   25% { transform: translateX(-8px); }
   50% { transform: translateX(8px); }
   75% { transform: translateX(-5px); }
 }
 
-@keyframes call-me {
-  50% { transform: scale(1.1) rotate(5deg); }
+@keyframes shake-scene {
+  0%, 45%, 100% { transform: none; }
+  8%, 24% { transform: translateX(-7px) rotate(-3deg); }
+  16%, 32% { transform: translateX(7px) rotate(3deg); }
 }
 
-@keyframes pop {
-  30% { transform: scale(1.25) rotate(-10deg); }
-  60% { transform: scale(.94) rotate(6deg); }
+@keyframes cross-to-cloud {
+  from { transform: translateX(-187px); }
 }
 
-@keyframes fly {
-  to { transform: var(--fly); }
-}
-
-@keyframes fade {
-  0%, 50% { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes cross-to-computer {
+  from { transform: translateX(184px) scaleX(-1); }
 }
 
 @media (max-height: 499px) and (orientation: landscape) {
@@ -589,28 +491,9 @@ a:focus-visible {
     left: auto;
   }
 
-  #card-1 h1 {
-    font-size: 56px;
-  }
-
-  .projects,
-  .shelf {
-    width: 380px;
-  }
-
-  .projects .mini-box,
-  .saved-project .mini-box {
-    width: auto;
-    height: 20vh;
-    margin: 0 auto;
-  }
-
-  .shelf {
-    padding: 8px 16px;
-  }
-
-  .shelf b {
-    margin-bottom: 4px;
+  #card-2 .scene,
+  #card-3 .scene {
+    width: 44vh;
   }
 
   .answers {
@@ -618,11 +501,11 @@ a:focus-visible {
   }
 
   #card-5 .scene {
-    width: 42vh;
+    width: 40vh;
   }
 
   #card-6 .scene {
-    width: 28vh;
+    width: 32vh;
   }
 }
 

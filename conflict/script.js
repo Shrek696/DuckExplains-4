@@ -13,15 +13,15 @@
   1. Find things     get the parts we need from index.html
   2. Move            swipe, arrow button and arrow keys
   3. Helpers         write text and replay a movement
-  4. Card 1          open the box
-  5. Card 2          show the name of each thing
-  6. Card 3          drag through time
-  7. Card 4          public or private
+  4. Card 1          start the hat fight
+  5. Card 2          put two notes on one spot
+  6. Card 3          pick the hat that wins
+  7. Card 4          different places or same place
   8. Card 5          right or wrong answer
   9. Card 6          play again
   10. Start          show the first card
 
-  Try it: change "A repo!" to "Quack!" and reload the page.
+  Try it: change "You decide, not Git." to "Quack!" and reload the page.
 ==============================================================
 */
 
@@ -29,15 +29,15 @@ const feed = document.querySelector("#feed");
 const cards = [...document.querySelectorAll("section")];
 const dots = [...document.querySelectorAll("#dots i")];
 const nextButton = document.querySelector("#next-button");
-const surpriseBox = document.querySelector("#surprise-box");
-const things = [...document.querySelectorAll(".thing")];
-const timeSlider = document.querySelector("#time-slider");
-const timeButtons = [...document.querySelectorAll(".time-names button")];
-const audienceButtons = [...document.querySelectorAll(".switch button")];
+const hatFight = document.querySelector("#hat-fight");
+const notesButton = document.querySelector("#notes-button");
+const notesVerb = document.querySelector("#notes-verb");
+const choices = [...document.querySelectorAll(".choice")];
+const placeButtons = [...document.querySelectorAll(".switch button")];
 const wrongAnswer = document.querySelector("#wrong-answer");
 const rightAnswer = document.querySelector("#right-answer");
 const playAgainButton = document.querySelector("#play-again");
-const [boxCard, thingsCard, timeCard, audienceCard, questionCard] = cards;
+const [fightCard, notesCard, winnerCard, placeCard, questionCard] = cards;
 const wantsLessMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const firstTexts = cards.map((card) => card.querySelector("p")?.textContent);
 let currentCard = 0;
@@ -75,8 +75,7 @@ nextButton.addEventListener("click", () => goToCard(currentCard + 1));
 
 addEventListener("keydown", (event) => {
   const steps = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 };
-  const isSideways = event.key === "ArrowLeft" || event.key === "ArrowRight";
-  if (!steps[event.key] || (event.target === timeSlider && isSideways)) return;
+  if (!steps[event.key]) return;
   event.preventDefault();
   goToCard(currentCard + steps[event.key]);
 });
@@ -91,55 +90,56 @@ function replayMovement(element, className) {
   element.classList.add(className);
 }
 
-function openBox() {
-  if (!boxCard.classList.contains("box-closed")) {
-    replayMovement(surpriseBox, "hop");
-    return;
+function startFight() {
+  hatFight.classList.add("fighting");
+  replayMovement(hatFight, "crash");
+  writeText(fightCard, "That’s a merge conflict.");
+  finishCard(fightCard);
+}
+
+hatFight.addEventListener("click", startFight);
+
+function setNotes(hasNotes) {
+  notesCard.classList.toggle("has-notes", hasNotes);
+  notesVerb.textContent = hasNotes ? "Remove" : "Add";
+}
+
+function tapNotes() {
+  const hasNotes = !notesCard.classList.contains("has-notes");
+  setNotes(hasNotes);
+  writeText(notesCard, hasNotes ? "Oops. Which one?" : "");
+  finishCard(notesCard);
+}
+
+notesButton.addEventListener("click", tapNotes);
+
+function pickWinner(choice) {
+  choice.classList.add("open");
+  replayMovement(choice, "bounce");
+  winnerCard.dataset.winner = choice.dataset.hat;
+  replayMovement(winnerCard, "jump");
+  if (choices.every((oneChoice) => oneChoice.classList.contains("open"))) {
+    writeText(winnerCard, "You decide, not Git.");
+    finishCard(winnerCard);
   }
-  boxCard.classList.remove("box-closed");
-  surpriseBox.setAttribute("aria-label", "Make the duck hop");
-  writeText(boxCard, "A repo!");
-  finishCard(boxCard);
 }
 
-surpriseBox.addEventListener("click", openBox);
+choices.forEach((choice) => choice.addEventListener("click", () => pickWinner(choice)));
 
-function openThing(thing) {
-  thing.classList.add("open");
-  replayMovement(thing, "bounce");
-  if (things.every((oneThing) => oneThing.classList.contains("open"))) {
-    writeText(thingsCard, "All in one repo.");
-    finishCard(thingsCard);
-  }
+function showPlace(place) {
+  placeCard.dataset.place = place;
+  placeButtons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.place === place));
+  writeText(placeCard, place === "different" ? "Git mixes them" : "Git asks you");
+  finishCard(placeCard);
 }
 
-things.forEach((thing) => thing.addEventListener("click", () => openThing(thing)));
-
-function showVersion(version) {
-  timeCard.dataset.version = version;
-  timeSlider.value = version;
-  timeSlider.setAttribute("aria-valuetext", timeButtons[version].textContent);
-  writeText(timeCard, "Saved versions stay.");
-  finishCard(timeCard);
-}
-
-timeSlider.addEventListener("input", () => showVersion(timeSlider.value));
-timeButtons.forEach((button) => button.addEventListener("click", () => showVersion(button.dataset.version)));
-
-function showAudience(audience) {
-  audienceCard.dataset.audience = audience;
-  audienceButtons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.audience === audience));
-  writeText(audienceCard, audience === "public" ? "Everyone" : "Only people you choose");
-  finishCard(audienceCard);
-}
-
-audienceButtons.forEach((button) => button.addEventListener("click", () => showAudience(button.dataset.audience)));
+placeButtons.forEach((button) => button.addEventListener("click", () => showPlace(button.dataset.place)));
 
 function answerQuestion(isRight) {
   if (!isRight) replayMovement(wrongAnswer, "wrong");
   rightAnswer.classList.add("right");
   questionCard.classList.remove("box-closed");
-  writeText(questionCard, isRight ? "Right! The whole project." : "Nope. More than code.");
+  writeText(questionCard, isRight ? "Right! Git is just asking." : "Nope. Git is just asking.");
   finishCard(questionCard);
 }
 
@@ -151,16 +151,14 @@ function playAgain() {
     card.classList.remove("done", "seen");
     if (firstTexts[index] !== undefined) writeText(card, firstTexts[index]);
   });
-  boxCard.classList.add("box-closed");
+  hatFight.classList.remove("fighting", "crash");
+  setNotes(false);
+  choices.forEach((choice) => choice.classList.remove("open", "bounce"));
+  winnerCard.classList.remove("jump");
+  delete winnerCard.dataset.winner;
+  delete placeCard.dataset.place;
+  placeButtons.forEach((button) => button.setAttribute("aria-pressed", false));
   questionCard.classList.add("box-closed");
-  surpriseBox.classList.remove("hop");
-  surpriseBox.setAttribute("aria-label", "Open the box");
-  things.forEach((thing) => thing.classList.remove("open", "bounce"));
-  timeCard.dataset.version = 0;
-  timeSlider.value = 0;
-  timeSlider.setAttribute("aria-valuetext", "First");
-  delete audienceCard.dataset.audience;
-  audienceButtons.forEach((button) => button.setAttribute("aria-pressed", false));
   wrongAnswer.classList.remove("wrong");
   rightAnswer.classList.remove("right");
   goToCard(0);

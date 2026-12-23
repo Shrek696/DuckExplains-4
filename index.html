@@ -12,10 +12,11 @@
 
   In this file, from top to bottom:
   1. Page info     the title, and where the look and taps live
-  2. Drawings      the duck, the box and the small signs
+  2. Drawings      the duck and the small pictures
   3. Top           the big duck, the title and Start
   4. Lessons       one card for each lesson
-  5. Bottom line   free, no download, no account
+  5. Other parts   the buttons to part 1, 2 and 3
+  6. Bottom line   free, no download, no account
 
   Try it: change "Start" to "Go!" and reload the page.
 ==============================================================
@@ -24,9 +25,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="GitHub explained for people who hate reading. Tap, swipe, done.">
+  <meta name="description" content="GitHub explained for people who hate reading, part 4.">
   <meta name="theme-color" content="#000000">
-  <title>DuckExplains: GitHub for TikTok brains</title>
+  <title>DuckExplains 4: GitHub for TikTok brains 4</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -51,32 +52,67 @@
       </g>
     </symbol>
 
-    <g id="box-back">
-      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
-      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
-    </g>
-    <g id="box-front">
-      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
-      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
-      <path class="box-edge" d="M34 240H366V252H34Z"/>
-      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
-    </g>
-    <g id="box-lid">
-      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
-      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
-      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
-      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
-    </g>
-    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
-
-    <symbol id="star" viewBox="0 0 100 100">
-      <path d="M50 10L62 36L90 39L69 58L75 86L50 72L25 86L31 58L10 39L38 36Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+    <symbol id="web-page" viewBox="0 0 100 100">
+      <rect x="4" y="8" width="92" height="84" rx="10" fill="#fff"/>
+      <path d="M4 28V18Q4 8 14 8H86Q96 8 96 18V28Z" fill="#b9bcc4"/>
+      <circle cx="15" cy="18" r="4" fill="#ff4438"/>
+      <circle cx="27" cy="18" r="4" fill="#ffd91a"/>
+      <circle cx="39" cy="18" r="4" fill="#4fdc6b"/>
+      <rect x="12" y="36" width="76" height="12" rx="5" fill="#ff5ce1"/>
+      <path d="M15 60H42M15 70H42M15 80H33" stroke="#b9bcc4" stroke-width="5" stroke-linecap="round"/>
+      <use href="#duck" x="48" y="51" width="38" height="37.4"/>
     </symbol>
-    <symbol id="readme" viewBox="0 0 100 100">
-      <path d="M26 4H62L84 26V88Q84 96 76 96H26Q18 96 18 88V12Q18 4 26 4Z" fill="#fff"/>
-      <path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/>
-      <path d="M31 40H60" stroke="#4fdc6b" stroke-width="10" stroke-linecap="round"/>
-      <path d="M30 58H71M30 70H71M30 82H54" stroke="#b9bcc4" stroke-width="6" stroke-linecap="round"/>
+    <symbol id="board" viewBox="0 0 100 100">
+      <rect x="4" y="8" width="92" height="84" rx="10" fill="#fff"/>
+      <rect x="11" y="16" width="23" height="68" rx="5" fill="#d5d8df"/>
+      <rect x="38.5" y="16" width="23" height="68" rx="5" fill="#d5d8df"/>
+      <rect x="66" y="16" width="23" height="68" rx="5" fill="#d5d8df"/>
+      <path d="M15 23H30M42.5 23H57.5M70 23H85" stroke="#24262d" stroke-width="5" stroke-linecap="round"/>
+      <rect x="14" y="32" width="17" height="15" rx="3" fill="#ffd91a"/>
+      <rect x="14" y="51" width="17" height="15" rx="3" fill="#ff8ad0"/>
+      <rect x="41.5" y="32" width="17" height="15" rx="3" fill="#3f8cff"/>
+      <rect x="69" y="32" width="17" height="15" rx="3" fill="#4fdc6b"/>
+    </symbol>
+    <symbol id="computer" viewBox="0 0 100 100">
+      <rect x="4" y="8" width="92" height="66" rx="9" fill="#fff"/>
+      <rect x="11" y="15" width="78" height="52" rx="3" fill="#24262d"/>
+      <path d="M41 74H59L64 90H36Z" fill="#b9bcc4"/>
+      <path d="M28 92H72" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 100 100">
+      <path d="M26 82C12 82 3 73 3 61C3 50 12 43 23 44C23 29 35 18 50 18C64 18 74 27 76 39C89 38 97 48 97 60C97 73 88 82 74 82Z" fill="#fff"/>
+      <path d="M5 68C24 78 76 78 95 68C92 77 84 82 74 82H26C15 82 8 77 5 68Z" fill="#000" opacity=".13"/>
+    </symbol>
+    <symbol id="pink-hat" viewBox="104 -30 76 72">
+      <path d="M112 38L140 -20L170 34C152 26 130 28 112 38Z" fill="#ff3d7f"/>
+      <path d="M124 14L158 12M132 -4L149 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="140" cy="-19" r="8" fill="#fff"/>
+    </symbol>
+    <symbol id="blue-hat" viewBox="104 -30 76 72">
+      <path d="M112 38L140 -20L170 34C152 26 130 28 112 38Z" fill="#3f8cff"/>
+      <path d="M124 14L158 12M132 -4L149 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="140" cy="-19" r="8" fill="#fff"/>
+    </symbol>
+    <symbol id="robot" viewBox="0 0 200 200">
+      <path d="M100 34V14" stroke="#7d8798" stroke-width="8" stroke-linecap="round"/>
+      <circle class="robot-light" cx="100" cy="13" r="10" fill="#4fdc6b"/>
+      <path d="M44 142Q20 148 22 172M156 142Q180 148 178 172" fill="none" stroke="#7d8798" stroke-width="13" stroke-linecap="round"/>
+      <path d="M76 176V190M124 176V190" stroke="#7d8798" stroke-width="18" stroke-linecap="round"/>
+      <rect x="48" y="118" width="104" height="66" rx="16" fill="#c9d1dc"/>
+      <path d="M48 162C80 170 120 170 152 162V168Q152 184 136 184H64Q48 184 48 168Z" fill="#000" opacity=".17"/>
+      <circle cx="100" cy="146" r="11" fill="#ffd91a"/>
+      <path d="M24 66V90M176 66V90" stroke="#7d8798" stroke-width="13" stroke-linecap="round"/>
+      <rect x="32" y="32" width="136" height="92" rx="26" fill="#c9d1dc"/>
+      <rect x="46" y="48" width="108" height="60" rx="18" fill="#0b0d14"/>
+      <g class="robot-awake">
+        <circle cx="78" cy="72" r="11" fill="#3fd8ff"/>
+        <circle cx="122" cy="72" r="11" fill="#3fd8ff"/>
+        <path d="M82 92Q100 104 118 92" fill="none" stroke="#3fd8ff" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g class="robot-asleep">
+        <path d="M66 74Q78 84 90 74M110 74Q122 84 134 74" fill="none" stroke="#3fd8ff" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="100" cy="94" r="5" fill="#3fd8ff"/>
+      </g>
     </symbol>
   </defs>
 </svg>
@@ -87,56 +123,61 @@
     <button id="big-duck" aria-label="Tap the duck">
       <svg viewBox="0 -26 240 236" aria-hidden="true"><use href="#duck" y="-26" width="240" height="236"/></svg>
     </button>
-    <h1>GitHub for TikTok brains</h1>
-    <a class="start-button" href="repo/index.html">Start</a>
+    <h1>GitHub for TikTok brains 4</h1>
+    <a class="start-button" href="pages/index.html">Start</a>
   </header>
 
   <nav class="lessons" aria-label="Lessons">
-    <a class="lesson repo-lesson" href="repo/index.html">
-      <svg viewBox="20 60 360 326" aria-hidden="true">
-        <use href="#box-back"/>
-        <g clip-path="url(#box-walls)"><g class="peeking-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
-        <use href="#box-front"/>
-        <text class="box-word" x="203" y="325" translate="no">Repo</text>
-      </svg>
-      <h2>1. What is a <span translate="no">repo</span>?</h2>
-    </a>
-    <a class="lesson fork-lesson" href="fork/index.html">
-      <svg viewBox="0 20 420 260" aria-hidden="true">
-        <use class="copied-duck" href="#duck" x="180" y="22" width="240" height="236"/>
-        <use class="first-duck" href="#duck" x="0" y="38" width="240" height="236"/>
-      </svg>
-      <h2>2. What is a <span translate="no">fork</span>?</h2>
-    </a>
-    <a class="lesson star-lesson" href="star/index.html">
-      <svg viewBox="0 0 400 400" aria-hidden="true">
-        <use href="#star" x="90" y="-6" width="220" height="220"/>
-        <use href="#duck" x="78" y="164" width="240" height="236"/>
-      </svg>
-      <h2>3. What is a <span translate="no">star</span>?</h2>
-    </a>
-    <a class="lesson readme-lesson" href="readme/index.html">
+    <a class="lesson pages-lesson" href="pages/index.html">
       <svg viewBox="0 0 400 340" aria-hidden="true">
-        <use href="#readme" x="226" y="0" width="170" height="170"/>
-        <use href="#duck" x="14" y="66" width="280" height="275"/>
+        <use href="#web-page" x="120" y="-20" width="280" height="280"/>
+        <use href="#duck" x="0" y="130" width="214" height="210"/>
       </svg>
-      <h2>4. What is a <span translate="no">README</span>?</h2>
+      <h2>1. What is <span translate="no">GitHub Pages</span>?</h2>
     </a>
-    <a class="lesson commit-lesson" href="commit/index.html">
+    <a class="lesson projects-lesson" href="projects/index.html">
       <svg viewBox="0 0 400 340" aria-hidden="true">
-        <path d="M20 290H380" stroke="#000" stroke-width="14" stroke-linecap="round"/>
-        <circle cx="80" cy="290" r="34"/>
-        <circle cx="200" cy="290" r="34"/>
-        <circle cx="320" cy="290" r="34"/>
-        <path d="M65 291L76 302L96 279M185 291L196 302L216 279M305 291L316 302L336 279" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-        <use href="#duck" x="66" y="4" width="260" height="256"/>
+        <use href="#board" x="120" y="-20" width="280" height="280"/>
+        <use href="#duck" x="0" y="130" width="214" height="210"/>
       </svg>
-      <h2>5. What is a commit?</h2>
+      <h2>2. What are <span translate="no">Projects</span>?</h2>
+    </a>
+    <a class="lesson push-pull-lesson" href="push-pull/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <use href="#cloud" x="196" y="-30" width="200" height="200"/>
+        <use href="#computer" x="0" y="60" width="290" height="290"/>
+        <use href="#duck" x="78" y="112" width="134" height="132"/>
+        <path d="M340 306V196M302 232L340 194L378 232" fill="none" stroke="#000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2>3. What is push and pull?</h2>
+    </a>
+    <a class="lesson conflict-lesson" href="conflict/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <use href="#duck" x="70" y="104" width="240" height="236"/>
+        <g transform="rotate(24 130 60)">
+          <use href="#pink-hat" x="78" y="0" width="137" height="130"/>
+        </g>
+        <g transform="rotate(-24 290 60)">
+          <use href="#blue-hat" x="206" y="0" width="137" height="130"/>
+        </g>
+      </svg>
+      <h2>4. What is a merge conflict?</h2>
+    </a>
+    <a class="lesson actions-lesson" href="actions/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <rect x="130" y="-4" width="270" height="344" rx="40"/>
+        <use href="#robot" x="146" y="40" width="240" height="240"/>
+        <use href="#duck" x="0" y="140" width="204" height="201"/>
+      </svg>
+      <h2>5. What are <span translate="no">Actions</span>?</h2>
     </a>
   </nav>
 
-  <a class="part-two-button" href="https://shrek696.github.io/DuckExplains-2/">Go to part 2</a>
-  <a class="part-two-button" href="https://shrek696.github.io/DuckExplains-3/">Go to part 3</a>
+  <div class="other-parts">
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains/">Part 1</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-2/">Part 2</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-3/">Part 3</a>
+  </div>
 
   <footer>Free. No download. No account.</footer>
 

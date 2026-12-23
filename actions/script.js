@@ -13,31 +13,32 @@
   1. Find things     get the parts we need from index.html
   2. Move            swipe, arrow button and arrow keys
   3. Helpers         write text and replay a movement
-  4. Card 2          make your own duck
-  5. Card 3          paint your duck and give it a hat
-  6. Card 4          star or fork
-  7. Card 5          right or wrong answer
-  8. Card 6          play again
-  9. Start           show the first card
+  4. Card 1          wake the robot
+  5. Card 2          push, and the robot works
+  6. Card 3          show the lines on the paper
+  7. Card 4          green check or red cross
+  8. Card 5          right or wrong answer
+  9. Card 6          play again
+  10. Start          show the first card
 
-  Try it: change "You got it." to "Quack!" and reload the page.
+  Try it: change "All by itself." to "Quack!" and reload the page.
 ==============================================================
 */
 
-const page = document.documentElement;
 const feed = document.querySelector("#feed");
 const cards = [...document.querySelectorAll("section")];
 const dots = [...document.querySelectorAll("#dots i")];
 const nextButton = document.querySelector("#next-button");
-const forkButton = document.querySelector("#fork-button");
-const colorButtons = [...document.querySelectorAll(".color-button")];
-const hatButton = document.querySelector("#hat-button");
-const choiceButtons = [...document.querySelectorAll(".ask button")];
+const sleepyRobot = document.querySelector("#sleepy-robot");
+const pushButton = document.querySelector("#push-button");
+const paperLines = [...document.querySelectorAll(".paper-line")];
+const resultButtons = [...document.querySelectorAll(".switch button")];
 const wrongAnswer = document.querySelector("#wrong-answer");
 const rightAnswer = document.querySelector("#right-answer");
 const playAgainButton = document.querySelector("#play-again");
-const [, forkCard, paintCard, choiceCard, questionCard] = cards;
+const [robotCard, pushCard, paperCard, resultCard, questionCard] = cards;
 const wantsLessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const firstTexts = cards.map((card) => card.querySelector("p")?.textContent);
 let currentCard = 0;
 
 function goToCard(number) {
@@ -52,7 +53,7 @@ function showCard(number) {
   currentCard = number;
   dots.forEach((dot, index) => dot.classList.toggle("on", index === number));
   nextButton.hidden = number === cards.length - 1;
-  nextButton.classList.toggle("ready", number === 0 || cards[number].classList.contains("done"));
+  nextButton.classList.toggle("ready", cards[number].classList.contains("done"));
 }
 
 function finishCard(card) {
@@ -87,54 +88,49 @@ function replayMovement(element, className) {
   element.classList.add(className);
 }
 
-function makeFork() {
-  writeText(forkCard, "Done. This one is yours.");
-  finishCard(forkCard);
+function wakeRobot() {
+  robotCard.classList.remove("robot-sleeps");
+  sleepyRobot.setAttribute("aria-label", "Make the robot hop");
+  replayMovement(sleepyRobot, "hop");
+  writeText(robotCard, "Beep! I’m GitHub Actions.");
+  finishCard(robotCard);
 }
 
-forkButton.addEventListener("click", makeFork);
+sleepyRobot.addEventListener("click", wakeRobot);
 
-function finishPainting() {
-  writeText(paintCard, "The original stays the same.");
-  finishCard(paintCard);
+function pushCode() {
+  replayMovement(pushCard, "pushed");
+  writeText(pushCard, "It starts by itself.");
+  finishCard(pushCard);
 }
 
-function paintDuck(chosenButton) {
-  page.dataset.paint = chosenButton.dataset.paint;
-  colorButtons.forEach((button) => button.setAttribute("aria-pressed", button === chosenButton));
-  finishPainting();
-}
+pushButton.addEventListener("click", pushCode);
 
-function switchHat() {
-  const hatIsOn = page.dataset.hat === "on";
-  page.dataset.hat = hatIsOn ? "off" : "on";
-  hatButton.setAttribute("aria-pressed", !hatIsOn);
-  finishPainting();
-}
-
-colorButtons.forEach((button) => button.addEventListener("click", () => paintDuck(button)));
-hatButton.addEventListener("click", switchHat);
-
-function chooseStarOrFork(button) {
-  const rightChoice = button.closest(".ask").dataset.right;
-  if (button.dataset.choice === rightChoice) {
-    button.classList.add("right");
-    writeText(choiceCard, "Right!");
-  } else {
-    replayMovement(button, "wrong");
-    writeText(choiceCard, "Nope, the other one.");
-  }
-  if (choiceCard.querySelectorAll(".right").length === 2) {
-    writeText(choiceCard, "You got it.");
-    finishCard(choiceCard);
+function openLine(line) {
+  line.classList.add("open");
+  replayMovement(line, "jump");
+  if (paperLines.every((oneLine) => oneLine.classList.contains("open"))) {
+    writeText(paperCard, "All by itself.");
+    finishCard(paperCard);
   }
 }
 
-choiceButtons.forEach((button) => button.addEventListener("click", () => chooseStarOrFork(button)));
+paperLines.forEach((line) => line.addEventListener("click", () => openLine(line)));
+
+function showResult(result) {
+  resultCard.dataset.result = result;
+  resultButtons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.result === result));
+  writeText(resultCard, result === "green" ? "It worked" : "Something went wrong");
+  finishCard(resultCard);
+}
+
+resultButtons.forEach((button) => button.addEventListener("click", () => showResult(button.dataset.result)));
 
 function answerQuestion(isRight) {
+  if (!isRight) replayMovement(wrongAnswer, "wrong");
   rightAnswer.classList.add("right");
-  writeText(questionCard, isRight ? "Right! Only yours changes." : "Nope. Only yours changes.");
+  questionCard.classList.remove("message-hidden");
+  writeText(questionCard, isRight ? "Right! It tells you why." : "Nope. Breathe and read.");
   finishCard(questionCard);
 }
 
@@ -142,12 +138,20 @@ wrongAnswer.addEventListener("click", () => answerQuestion(false));
 rightAnswer.addEventListener("click", () => answerQuestion(true));
 
 function playAgain() {
-  cards.forEach((card) => card.classList.remove("done"));
-  [forkCard, paintCard, choiceCard, questionCard].forEach((card) => writeText(card, ""));
-  [...choiceButtons, rightAnswer].forEach((button) => button.classList.remove("right", "wrong"));
-  [...colorButtons, hatButton].forEach((button) => button.setAttribute("aria-pressed", false));
-  delete page.dataset.paint;
-  delete page.dataset.hat;
+  cards.forEach((card, index) => {
+    card.classList.remove("done");
+    if (firstTexts[index] !== undefined) writeText(card, firstTexts[index]);
+  });
+  robotCard.classList.add("robot-sleeps");
+  sleepyRobot.classList.remove("hop");
+  sleepyRobot.setAttribute("aria-label", "Wake the robot");
+  pushCard.classList.remove("pushed");
+  paperLines.forEach((line) => line.classList.remove("open", "jump"));
+  delete resultCard.dataset.result;
+  resultButtons.forEach((button) => button.setAttribute("aria-pressed", false));
+  questionCard.classList.add("message-hidden");
+  wrongAnswer.classList.remove("wrong");
+  rightAnswer.classList.remove("right");
   goToCard(0);
 }
 

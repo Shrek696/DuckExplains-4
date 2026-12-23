@@ -13,15 +13,15 @@
   1. Find things     get the parts we need from index.html
   2. Move            swipe, arrow button and arrow keys
   3. Helpers         write text and replay a movement
-  4. Card 1          break the duck, then go back
-  5. Card 2          make three save points
-  6. Card 3          pick the best note
-  7. Card 4          go back in time
+  4. Card 1          open the folder
+  5. Card 2          stick a note on the board
+  6. Card 3          drag the note
+  7. Card 4          repositories or projects
   8. Card 5          right or wrong answer
   9. Card 6          play again
   10. Start          show the first card
 
-  Try it: change "Oops." to "Quack!" and reload the page.
+  Try it: change "It sticks!" to "Quack!" and reload the page.
 ==============================================================
 */
 
@@ -29,18 +29,18 @@ const feed = document.querySelector("#feed");
 const cards = [...document.querySelectorAll("section")];
 const dots = [...document.querySelectorAll("#dots i")];
 const nextButton = document.querySelector("#next-button");
-const redButton = document.querySelector("#red-button");
-const saveButton = document.querySelector("#save-button");
-const badNote = document.querySelector("#bad-note");
-const goodNote = document.querySelector("#good-note");
-const historyButtons = [...document.querySelectorAll(".history button")];
+const surpriseFolder = document.querySelector("#surprise-folder");
+const noteButton = document.querySelector("#note-button");
+const noteVerb = document.querySelector("#note-verb");
+const noteSlider = document.querySelector("#note-slider");
+const stepButtons = [...document.querySelectorAll(".step-names button")];
+const placeButtons = [...document.querySelectorAll(".switch button")];
 const wrongAnswer = document.querySelector("#wrong-answer");
 const rightAnswer = document.querySelector("#right-answer");
 const playAgainButton = document.querySelector("#play-again");
-const [breakCard, saveCard, noteCard, historyCard, questionCard] = cards;
+const [folderCard, noteCard, stepCard, placeCard, questionCard] = cards;
 const wantsLessMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const firstTexts = cards.map((card) => card.querySelector("p")?.textContent);
-const saveTexts = ["Tap three times", "1 save point", "2 save points", "3 save points!"];
 let currentCard = 0;
 
 function goToCard(number) {
@@ -75,7 +75,8 @@ nextButton.addEventListener("click", () => goToCard(currentCard + 1));
 
 addEventListener("keydown", (event) => {
   const steps = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 };
-  if (!steps[event.key]) return;
+  const isSideways = event.key === "ArrowLeft" || event.key === "ArrowRight";
+  if (!steps[event.key] || (event.target === noteSlider && isSideways)) return;
   event.preventDefault();
   goToCard(currentCard + steps[event.key]);
 });
@@ -90,61 +91,59 @@ function replayMovement(element, className) {
   element.classList.add(className);
 }
 
-function setBroken(isBroken) {
-  breakCard.classList.toggle("broken", isBroken);
-  redButton.textContent = isBroken ? "Go back" : "!";
-  redButton.setAttribute("aria-label", isBroken ? "Go back" : "Do not tap");
+function openFolder() {
+  if (!folderCard.classList.contains("folder-closed")) {
+    replayMovement(surpriseFolder, "hop");
+    return;
+  }
+  folderCard.classList.remove("folder-closed");
+  surpriseFolder.setAttribute("aria-label", "Make the board hop");
+  writeText(folderCard, "It’s a to-do board.");
+  finishCard(folderCard);
 }
 
-function tapRedButton() {
-  const isBroken = !breakCard.classList.contains("broken");
-  setBroken(isBroken);
-  writeText(breakCard, isBroken ? "Oops." : "Phew! A commit saved it.");
-  if (!isBroken) finishCard(breakCard);
+surpriseFolder.addEventListener("click", openFolder);
+
+function setNote(hasNote) {
+  noteCard.classList.toggle("has-note", hasNote);
+  noteVerb.textContent = hasNote ? "Remove" : "Add";
 }
 
-redButton.addEventListener("click", tapRedButton);
-
-function makeSavePoint() {
-  const saves = Math.min(3, Number(saveCard.dataset.saves) + 1);
-  saveCard.dataset.saves = saves;
-  replayMovement(saveCard, "jump");
-  writeText(saveCard, saveTexts[saves]);
-  if (saves === 3) finishCard(saveCard);
-}
-
-saveButton.addEventListener("click", makeSavePoint);
-
-function pickNote(isGood) {
-  if (!isGood) replayMovement(badNote, "wrong");
-  if (isGood) replayMovement(noteCard, "jump");
-  goodNote.classList.add("right");
-  writeText(noteCard, isGood ? "Right! Now you know." : "Nope. What stuff?");
+function tapNote() {
+  const hasNote = !noteCard.classList.contains("has-note");
+  setNote(hasNote);
+  writeText(noteCard, hasNote ? "It sticks!" : "And it’s gone.");
   finishCard(noteCard);
 }
 
-badNote.addEventListener("click", () => pickNote(false));
-goodNote.addEventListener("click", () => pickNote(true));
+noteButton.addEventListener("click", tapNote);
 
-function setVersion(version) {
-  historyCard.dataset.version = version;
-  historyButtons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.version === version));
+function showStep(step) {
+  stepCard.dataset.step = step;
+  noteSlider.value = step;
+  noteSlider.setAttribute("aria-valuetext", stepButtons[step].textContent);
+  writeText(stepCard, "Now you see what’s next.");
+  finishCard(stepCard);
 }
 
-function goBack(version) {
-  setVersion(version);
-  replayMovement(historyCard, "jump");
-  writeText(historyCard, "Saved stays saved.");
-  finishCard(historyCard);
+noteSlider.addEventListener("input", () => showStep(noteSlider.value));
+stepButtons.forEach((button) => button.addEventListener("click", () => showStep(button.dataset.step)));
+
+function showPlace(place) {
+  placeCard.dataset.place = place;
+  placeCard.classList.toggle("box-closed", place !== "repositories");
+  placeButtons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.place === place));
+  writeText(placeCard, place === "repositories" ? "Your code lives here" : "Your to-do list lives here");
+  finishCard(placeCard);
 }
 
-historyButtons.forEach((button) => button.addEventListener("click", () => goBack(button.dataset.version)));
+placeButtons.forEach((button) => button.addEventListener("click", () => showPlace(button.dataset.place)));
 
 function answerQuestion(isRight) {
   if (!isRight) replayMovement(wrongAnswer, "wrong");
   rightAnswer.classList.add("right");
-  questionCard.dataset.saves = 3;
-  writeText(questionCard, isRight ? "Right! Small steps." : "Nope. Save often.");
+  questionCard.classList.remove("box-closed");
+  writeText(questionCard, isRight ? "Right! Repos hold code." : "Nope. That’s a to-do board.");
   finishCard(questionCard);
 }
 
@@ -153,14 +152,22 @@ rightAnswer.addEventListener("click", () => answerQuestion(true));
 
 function playAgain() {
   cards.forEach((card, index) => {
-    card.classList.remove("done", "jump");
+    card.classList.remove("done");
     if (firstTexts[index] !== undefined) writeText(card, firstTexts[index]);
   });
-  setBroken(false);
-  saveCard.dataset.saves = 0;
-  questionCard.dataset.saves = 0;
-  setVersion("2");
-  [badNote, goodNote, wrongAnswer, rightAnswer].forEach((button) => button.classList.remove("right", "wrong"));
+  folderCard.classList.add("folder-closed");
+  questionCard.classList.add("box-closed");
+  surpriseFolder.classList.remove("hop");
+  surpriseFolder.setAttribute("aria-label", "Open the folder");
+  setNote(false);
+  placeCard.classList.add("box-closed");
+  stepCard.dataset.step = 0;
+  noteSlider.value = 0;
+  noteSlider.setAttribute("aria-valuetext", "To do");
+  delete placeCard.dataset.place;
+  placeButtons.forEach((button) => button.setAttribute("aria-pressed", false));
+  wrongAnswer.classList.remove("wrong");
+  rightAnswer.classList.remove("right");
   goToCard(0);
 }
 

@@ -13,15 +13,15 @@
   1. Find things     get the parts we need from index.html
   2. Move            swipe, arrow button and arrow keys
   3. Helpers         write text and replay a movement
-  4. Card 1          tap the big star
-  5. Card 2          save a project in your stars
-  6. Card 3          star on, star off
-  7. Card 4          open the box with many stars
+  4. Card 1          push the duck to the cloud
+  5. Card 2          push three ducks
+  6. Card 3          pull the duck down
+  7. Card 4          push or pull
   8. Card 5          right or wrong answer
   9. Card 6          play again
   10. Start          show the first card
 
-  Try it: change "Saved!" to "Quack!" and reload the page.
+  Try it: change "That’s a push." to "Quack!" and reload the page.
 ==============================================================
 */
 
@@ -29,21 +29,17 @@ const feed = document.querySelector("#feed");
 const cards = [...document.querySelectorAll("section")];
 const dots = [...document.querySelectorAll("#dots i")];
 const nextButton = document.querySelector("#next-button");
-const starCount = document.querySelector("#star-count");
-const bigStar = document.querySelector("#big-star");
-const projects = [...document.querySelectorAll(".project")];
-const savedProjects = [...document.querySelectorAll(".saved-project")];
-const starSwitch = document.querySelector("#star-switch");
-const switchName = document.querySelector("#switch-name");
-const switchCount = document.querySelector("#switch-count");
-const yesSafe = document.querySelector("#yes-safe");
-const notSafe = document.querySelector("#not-safe");
+const pushDuck = document.querySelector("#push-duck");
+const pushButton = document.querySelector("#push-button");
+const pullButton = document.querySelector("#pull-button");
+const directionButtons = [...document.querySelectorAll(".switch button")];
 const wrongAnswer = document.querySelector("#wrong-answer");
 const rightAnswer = document.querySelector("#right-answer");
 const playAgainButton = document.querySelector("#play-again");
-const [countCard, saveCard, switchCard, safeCard, questionCard] = cards;
+const [duckCard, pushCard, pullCard, directionCard, questionCard] = cards;
 const wantsLessMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const firstTexts = cards.map((card) => card.querySelector("p")?.textContent);
+const pushTexts = ["Tap three times", "1 duck on GitHub", "2 ducks on GitHub", "3 ducks on GitHub!"];
 let currentCard = 0;
 
 function goToCard(number) {
@@ -93,65 +89,54 @@ function replayMovement(element, className) {
   element.classList.add(className);
 }
 
-function tapBigStar() {
-  bigStar.classList.add("starred");
-  replayMovement(bigStar, "pop");
-  starCount.textContent = "71,283";
-  writeText(countCard, "+1. That’s you!");
-  finishCard(countCard);
+function sendDuck() {
+  if (duckCard.classList.contains("in-cloud")) {
+    replayMovement(duckCard, "jump");
+    return;
+  }
+  duckCard.classList.add("in-cloud");
+  pushDuck.setAttribute("aria-label", "Make the duck hop");
+  writeText(duckCard, "That’s a push.");
+  finishCard(duckCard);
 }
 
-bigStar.addEventListener("click", tapBigStar);
+pushDuck.addEventListener("click", sendDuck);
 
-function setProject(project, isStarred) {
-  const savedProject = savedProjects.find((saved) => saved.dataset.project === project.dataset.project);
-  project.classList.toggle("starred", isStarred);
-  project.setAttribute("aria-pressed", isStarred);
-  savedProject.classList.toggle("saved", isStarred);
+function pushOneMore() {
+  const pushes = Math.min(3, Number(pushCard.dataset.pushes) + 1);
+  pushCard.dataset.pushes = pushes;
+  writeText(pushCard, pushTexts[pushes]);
+  if (pushes === 3) finishCard(pushCard);
 }
 
-function tapProject(project) {
-  const isStarred = !project.classList.contains("starred");
-  setProject(project, isStarred);
-  replayMovement(project, "pop");
-  writeText(saveCard, isStarred ? "Saved!" : "Removed.");
-  finishCard(saveCard);
+pushButton.addEventListener("click", pushOneMore);
+
+function getDuck() {
+  if (!pullCard.classList.contains("in-cloud")) {
+    replayMovement(pullCard, "jump");
+    return;
+  }
+  pullCard.classList.remove("in-cloud");
+  writeText(pullCard, "Now it’s on your computer.");
+  finishCard(pullCard);
 }
 
-projects.forEach((project) => project.addEventListener("click", () => tapProject(project)));
+pullButton.addEventListener("click", getDuck);
 
-function setSwitch(isStarred) {
-  switchCard.classList.toggle("starred", isStarred);
-  starSwitch.setAttribute("aria-pressed", isStarred);
-  switchName.textContent = isStarred ? "Starred" : "Star";
-  switchCount.textContent = isStarred ? "13" : "12";
+function showDirection(direction) {
+  directionCard.dataset.direction = direction;
+  directionButtons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.direction === direction));
+  writeText(directionCard, direction === "push" ? "Computer to GitHub" : "GitHub to computer");
+  finishCard(directionCard);
 }
 
-function tapSwitch() {
-  const isStarred = !switchCard.classList.contains("starred");
-  setSwitch(isStarred);
-  writeText(switchCard, isStarred ? "Now tap again" : "Gone. No problem.");
-  if (!isStarred) finishCard(switchCard);
-}
-
-starSwitch.addEventListener("click", tapSwitch);
-
-function answerSafe(saidNo) {
-  if (!saidNo) replayMovement(yesSafe, "wrong");
-  notSafe.classList.add("right");
-  safeCard.classList.remove("box-closed");
-  writeText(safeCard, saidNo ? "Right! Just popular." : "Nope. Just popular.");
-  finishCard(safeCard);
-}
-
-yesSafe.addEventListener("click", () => answerSafe(false));
-notSafe.addEventListener("click", () => answerSafe(true));
+directionButtons.forEach((button) => button.addEventListener("click", () => showDirection(button.dataset.direction)));
 
 function answerQuestion(isRight) {
   if (!isRight) replayMovement(wrongAnswer, "wrong");
   rightAnswer.classList.add("right");
-  questionCard.classList.add("starred");
-  writeText(questionCard, isRight ? "Right! No copy." : "Nope. That’s a fork.");
+  questionCard.classList.add("answered");
+  writeText(questionCard, isRight ? "Right! You must push first." : "Nope. You must push first.");
   finishCard(questionCard);
 }
 
@@ -163,16 +148,16 @@ function playAgain() {
     card.classList.remove("done");
     if (firstTexts[index] !== undefined) writeText(card, firstTexts[index]);
   });
-  starCount.textContent = "71,282";
-  bigStar.classList.remove("starred", "pop");
-  projects.forEach((project) => {
-    setProject(project, false);
-    project.classList.remove("pop");
-  });
-  setSwitch(false);
-  safeCard.classList.add("box-closed");
-  questionCard.classList.remove("starred");
-  [yesSafe, notSafe, wrongAnswer, rightAnswer].forEach((button) => button.classList.remove("right", "wrong"));
+  duckCard.classList.remove("in-cloud", "jump");
+  pushDuck.setAttribute("aria-label", "Push the duck");
+  pushCard.dataset.pushes = 0;
+  pullCard.classList.remove("jump");
+  pullCard.classList.add("in-cloud");
+  delete directionCard.dataset.direction;
+  directionButtons.forEach((button) => button.setAttribute("aria-pressed", false));
+  questionCard.classList.remove("answered");
+  wrongAnswer.classList.remove("wrong");
+  rightAnswer.classList.remove("right");
   goToCard(0);
 }
 

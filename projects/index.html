@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck, the box, the folder and the board
+  3. Home button   the way back to the start page
+  4. Card 1        Projects are not your projects!
+  5. Card 2        Project = a board with notes
+  6. Card 3        Move the note
+  7. Card 4        Where is your code?
+  8. Card 5        Where do you put your code?
+  9. Card 6        Project = a to-do board
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change "Move the note" and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What are Projects? Open the folder and find out in about 30 seconds.">
+  <meta name="theme-color" content="#000000">
+  <title>What are Projects?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+      <g class="duck-hat">
+        <path d="M112 38L140 -20L170 34C152 26 130 28 112 38Z" fill="#ff3d7f"/>
+        <path d="M124 14L158 12M132 -4L149 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="140" cy="-19" r="8" fill="#fff"/>
+      </g>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+
+    <symbol id="code" viewBox="0 0 100 100">
+      <rect x="4" y="12" width="92" height="76" rx="12" fill="#3f8cff"/>
+      <path d="M4 32V24Q4 12 16 12H84Q96 12 96 24V32Z" fill="#fff" opacity=".45"/>
+      <path d="M34 46L20 60L34 74M66 46L80 60L66 74M55 43L45 77" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="folder" viewBox="0 0 100 100">
+      <path d="M6 26Q6 16 16 16H38L48 28H84Q94 28 94 38V78Q94 88 84 88H16Q6 88 6 78Z" fill="#6cb8e0"/>
+      <path d="M6 42H94V78Q94 88 84 88H16Q6 88 6 78Z" fill="#a8e0ff"/>
+      <path d="M6 72C30 78 70 78 94 72V78Q94 88 84 88H16Q6 88 6 78Z" fill="#000" opacity=".13"/>
+    </symbol>
+    <symbol id="board" viewBox="0 0 100 100">
+      <rect x="4" y="8" width="92" height="84" rx="10" fill="#fff"/>
+      <rect x="11" y="16" width="23" height="68" rx="5" fill="#d5d8df"/>
+      <rect x="38.5" y="16" width="23" height="68" rx="5" fill="#d5d8df"/>
+      <rect x="66" y="16" width="23" height="68" rx="5" fill="#d5d8df"/>
+      <path d="M15 23H30M42.5 23H57.5M70 23H85" stroke="#24262d" stroke-width="5" stroke-linecap="round"/>
+      <rect x="14" y="32" width="17" height="15" rx="3" fill="#ffd91a"/>
+      <rect x="14" y="51" width="17" height="15" rx="3" fill="#ff8ad0"/>
+      <rect x="41.5" y="32" width="17" height="15" rx="3" fill="#3f8cff"/>
+      <rect x="69" y="32" width="17" height="15" rx="3" fill="#4fdc6b"/>
+    </symbol>
+    <symbol id="note" viewBox="0 0 100 100">
+      <path d="M8 8H92V70L70 92H8Z" fill="#fff"/>
+      <path d="M92 70H70V92Z" fill="#b9bcc4"/>
+      <path d="M24 34H76M24 52H76M24 70H52" stroke="#b9bcc4" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="50" cy="12" r="8" fill="#ff4438"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what are Projects?">
+
+  <section id="card-1" class="folder-closed">
+    <h1><span translate="no">Projects</span> are not your projects!</h1>
+    <button id="surprise-folder" aria-label="Open the folder">
+      <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
+        <g class="folder"><use href="#folder" x="20" y="18" width="360" height="360"/></g>
+        <g class="surprise-board">
+          <use href="#board" x="30" y="0" width="360" height="360"/>
+          <use href="#duck" x="-4" y="212" width="176" height="173"/>
+        </g>
+      </svg>
+    </button>
+    <p aria-live="polite">Tap it</p>
+  </section>
+
+  <section id="card-2">
+    <h2><span translate="no">Project</span> = a board with notes</h2>
+    <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
+      <use href="#board" x="30" y="0" width="360" height="360"/>
+      <use href="#duck" x="-4" y="212" width="176" height="173"/>
+      <g class="new-note">
+        <path d="M204 194H330V287L297 320H204Z" opacity=".25"/>
+        <use href="#note" x="184" y="174" width="150" height="150"/>
+      </g>
+    </svg>
+    <button id="note-button"><span><span id="note-verb">Add</span> a note</span></button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-3" data-step="0">
+    <h2>Move the note</h2>
+    <svg class="scene" viewBox="0 10 400 376" role="img" aria-label="The duck and its note move when you drag">
+      <rect x="4" y="14" width="392" height="368" rx="30" fill="#fff"/>
+      <path d="M36 30H120Q136 30 136 46V350Q136 366 120 366H36Q20 366 20 350V46Q20 30 36 30ZM158 30H242Q258 30 258 46V350Q258 366 242 366H158Q142 366 142 350V46Q142 30 158 30ZM280 30H364Q380 30 380 46V350Q380 366 364 366H280Q264 366 264 350V46Q264 30 280 30Z" fill="#d5d8df"/>
+      <path d="M44 56H112M166 56H234M288 56H356" stroke="#24262d" stroke-width="16" stroke-linecap="round"/>
+      <g class="moving-note">
+        <use href="#note" x="24" y="96" width="108" height="108"/>
+        <use class="changing-duck" href="#duck" x="8" y="216" width="146" height="144"/>
+      </g>
+    </svg>
+    <div class="note-mover">
+      <input id="note-slider" type="range" min="0" max="2" step="1" value="0" aria-label="Move the note" aria-valuetext="To do">
+      <div class="step-names">
+        <button data-step="0">To do</button>
+        <button data-step="1">Doing</button>
+        <button data-step="2">Done</button>
+      </div>
+    </div>
+    <p aria-live="polite">Drag it</p>
+  </section>
+
+  <section id="card-4" class="box-closed">
+    <h2>Where is your code?</h2>
+    <svg class="scene" viewBox="10 20 620 386" aria-hidden="true">
+      <g class="code-place" transform="translate(-8 80) scale(.85)">
+        <use href="#box-back"/>
+        <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+        <g class="flying-code"><use href="#code" x="24" y="0" width="118" height="118"/></g>
+        <use href="#box-front"/>
+        <text class="box-word" x="203" y="325" translate="no">Repo</text>
+        <g class="box-lid"><use href="#box-lid"/></g>
+      </g>
+      <g class="list-place"><use href="#board" x="326" y="108" width="310" height="310"/></g>
+    </svg>
+    <div class="switch">
+      <button data-place="repositories" aria-pressed="false" translate="no">Repositories</button>
+      <button data-place="projects" aria-pressed="false" translate="no">Projects</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>Where do you put your code?</h2>
+    <svg class="scene" viewBox="-40 -40 480 426" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <g class="flying-code"><use href="#code" x="-20" y="0" width="140" height="140"/></g>
+      <use href="#box-front"/>
+      <text class="box-word question-mark" x="203" y="330">?</text>
+      <text class="box-word repo-word" x="203" y="325" translate="no">Repo</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers">
+      <button id="right-answer"><span>In a <span translate="no">repo</span></span></button>
+      <button id="wrong-answer">In a project</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 0 400 400" role="img" aria-label="A happy duck with a to-do board">
+      <circle cx="200" cy="200" r="198"/>
+      <use href="#board" x="100" y="36" width="250" height="250"/>
+      <g class="happy-duck"><use href="#duck" x="40" y="166" width="214" height="210"/></g>
+    </svg>
+    <h2><span translate="no">Project</span> = a to-do board</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../push-pull/index.html"><span>Next: What is push and pull?</span></a>
+      <button id="play-again">Play again</button>
+    </div>
+    <small>This page is not made by GitHub.</small>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>
