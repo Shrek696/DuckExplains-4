@@ -1,0 +1,607 @@
+/*
+==============================================================
+    ____ ____ ____
+   / ___/ ___/ ___|
+  | |   \___ \___ \
+  | |___ ___) |__) |
+   \____|____/____/
+
+  HOW IT LOOKS: colors, sizes and movement
+==============================================================
+
+  In this file, from top to bottom:
+  1. Fonts           the two letter styles
+  2. Colors          all colors in one place
+  3. Page + cards    one card fills the screen
+  4. Text + buttons  the parts every card uses
+  5. Ducks           yellow, blue and party duck
+  6. Card 1 to 6     the look of each screen
+  7. Home, dots, arrow
+  8. Movement        the bouncing and hopping
+  9. Phone on its side, and less movement
+
+  Try it: change --purple to #3fd8ff and reload the page.
+==============================================================
+*/
+
+@font-face {
+  font-family: "Lilita One";
+  src: url("../assets/fonts/LilitaOne-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Outfit;
+  src: url("../assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --black: #000;
+  --white: #fff;
+  --yellow: #ffd91a;
+  --blue: #3f8cff;
+  --cyan: #3fd8ff;
+  --grey: #24262d;
+  --purple: #b98aff;
+  --red: #ff4438;
+  --line: #5a5e6b;
+  --duck-color: var(--yellow);
+  --hat: 0;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+  font: 500 17px/1.4 Outfit, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.drawings {
+  position: absolute;
+}
+
+#feed {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  outline: 0;
+}
+
+#feed::-webkit-scrollbar {
+  display: none;
+}
+
+section {
+  position: relative;
+  height: 100%;
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vh, 28px);
+  padding: calc(20px + env(safe-area-inset-top)) clamp(36px, 8vw, 64px) calc(84px + env(safe-area-inset-bottom));
+  text-align: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+h1,
+h2 {
+  margin: 0;
+  max-width: 13em;
+  font: 400 clamp(32px, min(9.5vw, 8vh), 64px)/1.03 "Lilita One", Outfit, sans-serif;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 20px;
+}
+
+button,
+.big-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--purple);
+  color: var(--black);
+  font: 700 18px/1 Outfit, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s;
+}
+
+button:active,
+.big-link:active {
+  transform: scale(.94);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.duck-body {
+  fill: var(--duck-color);
+  transition: fill .25s;
+}
+
+.duck-hat {
+  opacity: var(--hat);
+  transition: opacity .2s;
+}
+
+.blue-duck {
+  --duck-color: var(--blue);
+}
+
+.party-duck {
+  --duck-color: var(--blue);
+  --hat: 1;
+}
+
+.scene {
+  display: block;
+  width: min(100%, 440px, 48vh);
+  height: auto;
+  overflow: visible;
+}
+
+#card-1 h1 {
+  color: var(--purple);
+  font-size: clamp(52px, min(15vw, 12vh), 104px);
+  line-height: .95;
+}
+
+#card-1 .scene {
+  width: min(100%, 400px, 40vh);
+}
+
+.safe-duck,
+.sad-egg {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform .3s cubic-bezier(.2, 1.6, .4, 1), opacity .1s;
+}
+
+.sad-egg,
+.broken .safe-duck {
+  opacity: 0;
+  transform: scale(.3);
+}
+
+.broken .sad-egg {
+  opacity: 1;
+  transform: none;
+}
+
+#red-button {
+  min-width: 96px;
+  min-height: 96px;
+  border: 6px solid var(--white);
+  background: var(--red);
+  font: 400 52px/1 "Lilita One", Outfit, sans-serif;
+}
+
+.broken #red-button {
+  background: var(--purple);
+  font-size: 30px;
+}
+
+.save-path {
+  width: min(100%, 460px, 50vh);
+}
+
+.save-point circle {
+  fill: var(--grey);
+  stroke: var(--line);
+  stroke-width: 8px;
+  transition: fill .15s, stroke .15s;
+}
+
+.save-point path,
+.saved-duck {
+  opacity: 0;
+}
+
+.saved-duck {
+  transform: translateY(-60px);
+  transition: transform .4s cubic-bezier(.2, 1.4, .4, 1), opacity .1s;
+}
+
+[data-saves="1"] .save-point:nth-of-type(-n+1) circle,
+[data-saves="2"] .save-point:nth-of-type(-n+2) circle,
+[data-saves="3"] .save-point:nth-of-type(-n+3) circle {
+  fill: var(--purple);
+  stroke: var(--purple);
+}
+
+[data-saves="1"] .save-point:nth-of-type(-n+1) path,
+[data-saves="2"] .save-point:nth-of-type(-n+2) path,
+[data-saves="3"] .save-point:nth-of-type(-n+3) path {
+  opacity: 1;
+}
+
+[data-saves="1"] .save-point:nth-of-type(-n+1) .saved-duck,
+[data-saves="2"] .save-point:nth-of-type(-n+2) .saved-duck,
+[data-saves="3"] .save-point:nth-of-type(-n+3) .saved-duck {
+  opacity: 1;
+  transform: none;
+}
+
+.walking-duck {
+  transform: translateX(-8px);
+  transition: transform .45s cubic-bezier(.3, 0, .2, 1);
+}
+
+[data-saves="1"] .walking-duck {
+  --duck-color: var(--blue);
+  transform: translateX(122px);
+}
+
+[data-saves="2"] .walking-duck,
+[data-saves="3"] .walking-duck {
+  --duck-color: var(--blue);
+  --hat: 1;
+  transform: translateX(252px);
+}
+
+.jump .duck-jump,
+.jump .noted-duck {
+  animation: hop .45s ease-out;
+}
+
+#card-3 .scene {
+  width: min(80%, 320px, 30vh);
+}
+
+#card-4 {
+  gap: clamp(8px, 2vh, 22px);
+}
+
+#card-4 .scene {
+  width: min(66%, 280px, 28vh);
+}
+
+#card-4[data-version="1"] .changing-duck {
+  --duck-color: var(--blue);
+}
+
+#card-4[data-version="2"] .changing-duck {
+  --duck-color: var(--blue);
+  --hat: 1;
+}
+
+.history {
+  display: grid;
+  width: min(100%, 340px);
+}
+
+.history button {
+  position: relative;
+  justify-content: flex-start;
+  min-height: 60px;
+  padding: 0 12px 0 60px;
+  border-radius: 18px;
+  background: none;
+  color: var(--white);
+  font-size: 21px;
+}
+
+.history button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 26px;
+  width: 6px;
+  background: var(--line);
+}
+
+.history button:first-child::before {
+  top: 50%;
+}
+
+.history button:last-child::before {
+  bottom: 50%;
+}
+
+.history button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  box-sizing: border-box;
+  border: 6px solid var(--line);
+  border-radius: 50%;
+  background: var(--black);
+}
+
+.history [aria-pressed="true"] {
+  background: var(--grey);
+  color: var(--purple);
+}
+
+.history [aria-pressed="true"]::after {
+  border-color: var(--purple);
+  background: var(--purple);
+}
+
+#card-5 {
+  gap: clamp(8px, 2vh, 24px);
+}
+
+#card-5 .scene {
+  width: min(100%, 420px, 40vh);
+}
+
+.answers {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 400px);
+}
+
+.answers button {
+  min-height: 60px;
+  background: var(--grey);
+  color: var(--white);
+}
+
+.answers .right {
+  background: var(--purple);
+  color: var(--black);
+}
+
+.answers .wrong {
+  animation: shake .3s;
+}
+
+#card-6 {
+  gap: clamp(8px, 2vh, 22px);
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  background: var(--purple);
+  color: var(--black);
+}
+
+#card-6 .scene {
+  width: min(80%, 380px, 34vh);
+}
+
+#card-6 h2 {
+  font-size: clamp(34px, min(11vw, 8.5vh), 76px);
+}
+
+.last-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+#card-6 .big-link {
+  background: var(--black);
+  color: var(--white);
+}
+
+#card-6 button {
+  background: none;
+  box-shadow: inset 0 0 0 3px var(--black);
+}
+
+#card-6 a:focus-visible,
+#card-6 button:focus-visible {
+  outline-color: var(--white);
+}
+
+.small-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--black);
+  font-weight: 700;
+}
+
+#card-6 small {
+  max-width: 34em;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.last-point {
+  fill: var(--purple);
+}
+
+.home-button {
+  position: fixed;
+  z-index: 1;
+  top: calc(10px + env(safe-area-inset-top));
+  left: calc(10px + env(safe-area-inset-left));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--grey);
+  color: var(--white);
+}
+
+.home-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+#dots {
+  position: fixed;
+  top: 50%;
+  right: calc(14px + env(safe-area-inset-right));
+  display: grid;
+  gap: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+#dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 9px;
+  background: var(--white);
+  opacity: .4;
+  transition: height .2s, opacity .2s;
+}
+
+#dots .on {
+  height: 28px;
+  opacity: 1;
+}
+
+#next-button {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  padding: 0;
+  background: var(--white);
+}
+
+#next-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+#next-button.ready {
+  background: var(--cyan);
+  animation: bob 1s ease-in-out infinite;
+}
+
+#next-button[hidden] {
+  display: none;
+}
+
+.happy-duck {
+  animation: bob 1.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes hop {
+  40% { transform: translateY(-36px); }
+}
+
+@keyframes bounce {
+  30% { transform: translateY(-22px) rotate(-8deg) scale(1.1); }
+  60% { transform: translateY(4px) rotate(5deg); }
+}
+
+@keyframes shake {
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-5px); }
+}
+
+@media (max-height: 499px) and (orientation: landscape) {
+  section {
+    min-height: 320px;
+    gap: 10px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    padding-top: 14px;
+  }
+
+  #next-button {
+    right: calc(28px + env(safe-area-inset-right));
+    left: auto;
+  }
+
+  #card-1 .scene {
+    width: 38vh;
+  }
+
+  #red-button {
+    min-width: 72px;
+    min-height: 64px;
+    font-size: 38px;
+  }
+
+  .save-path {
+    width: 52vh;
+  }
+
+  .answers {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #card-3 .scene {
+    width: 40vh;
+  }
+
+  #card-4 .scene {
+    width: 40vh;
+  }
+
+  .history {
+    grid-template-columns: repeat(3, auto);
+    width: auto;
+  }
+
+  .history button {
+    padding: 0 14px 0 50px;
+    font-size: 17px;
+  }
+
+  .history button::before {
+    display: none;
+  }
+
+  #card-5 .scene {
+    width: 46vh;
+  }
+
+  #card-6 .scene {
+    width: 32vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

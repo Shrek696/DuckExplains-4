@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck, the fork sign and the star
+  3. Home button   the way back to the start page
+  4. Card 1        3,131 copies of one project
+  5. Card 2        Want your own?
+  6. Card 3        Make it yours
+  7. Card 4        Star or fork?
+  8. Card 5        What about the original?
+  9. Card 6        Fork = your own copy
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change "Want your own?" and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a fork? Make your own duck and find out in about 30 seconds.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a fork?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+      <g class="duck-hat">
+        <path d="M112 38L140 -20L170 34C152 26 130 28 112 38Z" fill="#ff3d7f"/>
+        <path d="M124 14L158 12M132 -4L149 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="140" cy="-19" r="8" fill="#fff"/>
+      </g>
+    </symbol>
+
+    <symbol id="fork" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="5" r="2.6"/><circle cx="12" cy="19" r="2.6"/><path d="M6 8v2c0 2 1 3 3 3h6c2 0 3-1 3-3V8M12 13v3.4"/></g></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.5l-6 3.3 1.300-6.700-5-4.600 6.800-.8z"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what is a fork?">
+
+  <section id="card-1">
+    <h1>3,131</h1>
+    <h2>copies of one project</h2>
+    <svg id="flock" viewBox="0 0 800 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <pattern id="small-ducks" width="74" height="60" patternUnits="userSpaceOnUse">
+          <use href="#duck" x="4" y="2" width="58" height="56" opacity=".38"/>
+        </pattern>
+        <pattern id="middle-ducks" width="124" height="104" patternUnits="userSpaceOnUse" patternTransform="translate(30 0)">
+          <use href="#duck" x="6" y="2" width="102" height="100" opacity=".7"/>
+        </pattern>
+        <linearGradient id="fade" x2="0" y2="1"><stop offset="0"/><stop offset="1" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect y="0" width="800" height="240" fill="url(#small-ducks)"/>
+      <rect y="208" width="800" height="252" fill="url(#middle-ducks)"/>
+      <rect width="800" height="110" fill="url(#fade)"/>
+      <ellipse cx="400" cy="452" rx="190" ry="26" fill="#000" opacity=".75"/>
+      <g class="big-duck"><use href="#duck" x="240" y="140" width="320" height="314"/></g>
+    </svg>
+  </section>
+
+  <section id="card-2">
+    <h2>Want your own?</h2>
+    <div class="pair">
+      <figure>
+        <svg class="duck" viewBox="0 -26 240 236" role="img" aria-label="Yellow duck"><use href="#duck" y="-26" width="240" height="236"/></svg>
+        <figcaption>Original</figcaption>
+      </figure>
+      <figure id="copy">
+        <svg class="duck" viewBox="0 -26 240 236" role="img" aria-label="Copy of the duck"><use href="#duck" y="-26" width="240" height="236"/></svg>
+        <figcaption>Yours</figcaption>
+      </figure>
+    </div>
+    <button id="fork-button"><svg aria-hidden="true"><use href="#fork"/></svg><span translate="no">Fork</span></button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-3">
+    <h2>Make it yours</h2>
+    <div class="pair">
+      <figure>
+        <svg class="duck" viewBox="0 -26 240 236" role="img" aria-label="The original, unchanged"><use href="#duck" y="-26" width="240" height="236"/></svg>
+        <figcaption>Original</figcaption>
+      </figure>
+      <figure class="my-duck">
+        <svg class="duck bob" viewBox="0 -26 240 236" role="img" aria-label="Your copy"><use href="#duck" y="-26" width="240" height="236"/></svg>
+        <figcaption>Yours</figcaption>
+      </figure>
+    </div>
+    <div class="row">
+      <button class="color-button red" data-paint="red" aria-label="Red" aria-pressed="false"></button>
+      <button class="color-button blue" data-paint="blue" aria-label="Blue" aria-pressed="false"></button>
+      <button class="color-button pink" data-paint="pink" aria-label="Pink" aria-pressed="false"></button>
+      <button class="color-button white" data-paint="white" aria-label="White" aria-pressed="false"></button>
+      <button id="hat-button" aria-pressed="false">Hat</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-4">
+    <h2><span translate="no">Star</span> or <span translate="no">fork</span>?</h2>
+    <div class="ask" data-right="star">
+      <b>“I like it”</b>
+      <div class="row">
+        <button data-choice="star"><svg aria-hidden="true"><use href="#star"/></svg><span translate="no">Star</span></button>
+        <button data-choice="fork"><svg aria-hidden="true"><use href="#fork"/></svg><span translate="no">Fork</span></button>
+      </div>
+    </div>
+    <div class="ask" data-right="fork">
+      <b>“I want to change it”</b>
+      <div class="row">
+        <button data-choice="star"><svg aria-hidden="true"><use href="#star"/></svg><span translate="no">Star</span></button>
+        <button data-choice="fork"><svg aria-hidden="true"><use href="#fork"/></svg><span translate="no">Fork</span></button>
+      </div>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-5">
+    <h2>You paint yours red. What about the original?</h2>
+    <div class="pair">
+      <figure>
+        <svg class="duck" viewBox="0 -26 240 236" role="img" aria-label="The original"><use href="#duck" y="-26" width="240" height="236"/></svg>
+        <figcaption>Original</figcaption>
+      </figure>
+      <figure class="red-later">
+        <svg class="duck" viewBox="0 -26 240 236" role="img" aria-label="Your copy"><use href="#duck" y="-26" width="240" height="236"/></svg>
+        <figcaption>Yours</figcaption>
+      </figure>
+    </div>
+    <div class="answers">
+      <button id="wrong-answer">Turns red too</button>
+      <button id="right-answer">Stays yellow</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <div class="my-duck last-duck">
+      <svg class="duck bob" viewBox="0 -26 240 236" role="img" aria-label="Your duck"><use href="#duck" y="-26" width="240" height="236"/></svg>
+    </div>
+    <h2><span translate="no">Fork</span> = your own copy</h2>
+    <div class="row">
+      <a class="big-link" href="../star/index.html"><span>Next: What is a <span translate="no">star</span>?</span></a>
+      <button id="play-again">Play again</button>
+    </div>
+    <a class="small-link" href="https://github.com/BurntSushi/ripgrep">See the real project</a>
+    <small>The project is <span translate="no">ripgrep</span>. The count, 3,131, is from December 22, 2026. This page is not made by the project.</small>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the egg
+  3. Home button   the way back to the start page
+  4. Card 1        Do not tap!
+  5. Card 2        Commit = save point
+  6. Card 3        Which note helps?
+  7. Card 4        Go back any time
+  8. Card 5        When do you commit?
+  9. Card 6        Commit = save point + note
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change "Do not tap!" and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a commit? Break a duck, save a duck and find out in about 30 seconds.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a commit?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+      <g class="duck-hat">
+        <path d="M112 38L140 -20L170 34C152 26 130 28 112 38Z" fill="#ff3d7f"/>
+        <path d="M124 14L158 12M132 -4L149 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="140" cy="-19" r="8" fill="#fff"/>
+      </g>
+    </symbol>
+    <symbol id="egg" viewBox="0 0 200 240">
+      <path d="M100 6C150 6 192 90 192 146C192 200 152 234 100 234C48 234 8 200 8 146C8 90 50 6 100 6Z" fill="#fff1cf"/>
+      <path d="M8 146C30 206 150 216 191 134C194 200 152 234 100 234C48 234 10 200 8 146Z" fill="#000" opacity=".14"/>
+      <path d="M42 96C52 62 70 38 88 30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+      <path d="M36 98H164L158 126C152 142 124 142 114 120L100 114L86 120C76 142 48 142 42 126Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M58 128L70 106M126 128L138 106" stroke="#3fd8ff" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what is a commit?">
+
+  <section id="card-1">
+    <h1>Do not tap!</h1>
+    <svg class="scene" viewBox="40 0 320 270" aria-hidden="true">
+      <g class="safe-duck"><use href="#duck" x="66" y="6" width="268" height="264"/></g>
+      <g class="sad-egg"><use href="#egg" x="112" y="50" width="176" height="211"/></g>
+    </svg>
+    <button id="red-button" aria-label="Do not tap">!</button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-2" data-saves="0">
+    <h2>Commit = save point</h2>
+    <svg class="scene save-path" viewBox="0 0 400 322" aria-hidden="true">
+      <path d="M70 196H330" stroke="#5a5e6b" stroke-width="10"/>
+      <g class="save-point">
+        <circle cx="70" cy="196" r="24"/>
+        <path d="M60 197L67 204L81 188" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <use class="saved-duck" href="#duck" x="24" y="226" width="92" height="90"/>
+      </g>
+      <g class="save-point">
+        <circle cx="200" cy="196" r="24"/>
+        <path d="M190 197L197 204L211 188" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <use class="saved-duck blue-duck" href="#duck" x="154" y="226" width="92" height="90"/>
+      </g>
+      <g class="save-point">
+        <circle cx="330" cy="196" r="24"/>
+        <path d="M320 197L327 204L341 188" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <use class="saved-duck party-duck" href="#duck" x="284" y="226" width="92" height="90"/>
+      </g>
+      <g class="walking-duck"><g class="duck-jump"><use href="#duck" x="0" y="20" width="156" height="153"/></g></g>
+    </svg>
+    <button id="save-button">Commit</button>
+    <p aria-live="polite">Tap three times</p>
+  </section>
+
+  <section id="card-3">
+    <h2>Which note helps?</h2>
+    <svg class="scene" viewBox="0 -26 240 236" aria-hidden="true">
+      <g class="noted-duck"><use class="party-duck" href="#duck" y="-26" width="240" height="236"/></g>
+    </svg>
+    <div class="answers notes">
+      <button id="bad-note">“stuff”</button>
+      <button id="good-note">“Add party hat”</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-4" data-version="2">
+    <h2>Go back any time</h2>
+    <svg class="scene" viewBox="0 -26 240 236" role="img" aria-label="The duck changes when you tap">
+      <g class="noted-duck"><use class="changing-duck" href="#duck" y="-26" width="240" height="236"/></g>
+    </svg>
+    <div class="history">
+      <button data-version="0" aria-pressed="false">Add duck</button>
+      <button data-version="1" aria-pressed="false">Paint it blue</button>
+      <button data-version="2" aria-pressed="true">Add party hat</button>
+    </div>
+    <p aria-live="polite">Tap a line</p>
+  </section>
+
+  <section id="card-5" data-saves="0">
+    <h2>When do you commit?</h2>
+    <svg class="scene save-path" viewBox="0 0 400 322" aria-hidden="true">
+      <path d="M70 196H330" stroke="#5a5e6b" stroke-width="10"/>
+      <g class="save-point">
+        <circle cx="70" cy="196" r="24"/>
+        <path d="M60 197L67 204L81 188" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <use class="saved-duck" href="#duck" x="24" y="226" width="92" height="90"/>
+      </g>
+      <g class="save-point">
+        <circle cx="200" cy="196" r="24"/>
+        <path d="M190 197L197 204L211 188" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <use class="saved-duck blue-duck" href="#duck" x="154" y="226" width="92" height="90"/>
+      </g>
+      <g class="save-point">
+        <circle cx="330" cy="196" r="24"/>
+        <path d="M320 197L327 204L341 188" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <use class="saved-duck party-duck" href="#duck" x="284" y="226" width="92" height="90"/>
+      </g>
+      <g class="walking-duck"><g class="duck-jump"><use href="#duck" x="0" y="20" width="156" height="153"/></g></g>
+    </svg>
+    <div class="answers">
+      <button id="wrong-answer">Once a year</button>
+      <button id="right-answer">After each small change</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 0 400 400" role="img" aria-label="A happy duck on a save point">
+      <circle cx="200" cy="200" r="198"/>
+      <path d="M34 306H366" stroke="#5a5e6b" stroke-width="12"/>
+      <circle class="last-point" cx="200" cy="306" r="40"/>
+      <path d="M183 307L195 319L218 293" fill="none" stroke="#000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="happy-duck"><use class="party-duck" href="#duck" x="78" y="28" width="240" height="236"/></g>
+    </svg>
+    <h2>Commit = save point + note</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../index.html">All lessons</a>
+      <button id="play-again">Play again</button>
+    </div>
+    <a class="small-link" href="https://github.com/BurntSushi/ripgrep/commits">See real ones</a>
+    <small>The real ones are from <span translate="no">ripgrep</span>. This page is not made by GitHub.</small>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>

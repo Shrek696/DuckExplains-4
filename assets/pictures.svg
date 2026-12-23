@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200">
+<!-- Copy the <symbol> you need into <defs> in your own index.html. -->
+<defs>
+    <symbol id="web-page" viewBox="0 0 100 100">
+      <rect x="4" y="8" width="92" height="84" rx="10" fill="#fff"/>
+      <path d="M4 28V18Q4 8 14 8H86Q96 8 96 18V28Z" fill="#b9bcc4"/>
+      <circle cx="15" cy="18" r="4" fill="#ff4438"/>
+      <circle cx="27" cy="18" r="4" fill="#ffd91a"/>
+      <circle cx="39" cy="18" r="4" fill="#4fdc6b"/>
+      <rect x="12" y="36" width="76" height="12" rx="5" fill="#ff5ce1"/>
+      <path d="M15 60H42M15 70H42M15 80H33" stroke="#b9bcc4" stroke-width="5" stroke-linecap="round"/>
+      <use href="#duck" x="48" y="51" width="38" height="37.4"/>
+    </symbol>
+    <symbol id="folder" viewBox="0 0 100 100">
+      <path d="M6 26Q6 16 16 16H38L48 28H84Q94 28 94 38V78Q94 88 84 88H16Q6 88 6 78Z" fill="#6cb8e0"/>
+      <path d="M6 42H94V78Q94 88 84 88H16Q6 88 6 78Z" fill="#a8e0ff"/>
+      <path d="M6 72C30 78 70 78 94 72V78Q94 88 84 88H16Q6 88 6 78Z" fill="#000" opacity=".13"/>
+    </symbol>
+    <symbol id="board" viewBox="0 0 100 100">
+      <rect x="4" y="8" width="92" height="84" rx="10" fill="#fff"/>
+      <rect x="11" y="16" width="23" height="68" rx="5" fill="#d5d8df"/>
+      <rect x="38.5" y="16" width="23" height="68" rx="5" fill="#d5d8df"/>
+      <rect x="66" y="16" width="23" height="68" rx="5" fill="#d5d8df"/>
+      <path d="M15 23H30M42.5 23H57.5M70 23H85" stroke="#24262d" stroke-width="5" stroke-linecap="round"/>
+      <rect x="14" y="32" width="17" height="15" rx="3" fill="#ffd91a"/>
+      <rect x="14" y="51" width="17" height="15" rx="3" fill="#ff8ad0"/>
+      <rect x="41.5" y="32" width="17" height="15" rx="3" fill="#3f8cff"/>
+      <rect x="69" y="32" width="17" height="15" rx="3" fill="#4fdc6b"/>
+    </symbol>
+    <symbol id="note" viewBox="0 0 100 100">
+      <path d="M8 8H92V70L70 92H8Z" fill="#fff"/>
+      <path d="M92 70H70V92Z" fill="#b9bcc4"/>
+      <path d="M24 34H76M24 52H76M24 70H52" stroke="#b9bcc4" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="50" cy="12" r="8" fill="#ff4438"/>
+    </symbol>
+    <symbol id="computer" viewBox="0 0 100 100">
+      <rect x="4" y="8" width="92" height="66" rx="9" fill="#fff"/>
+      <rect x="11" y="15" width="78" height="52" rx="3" fill="#24262d"/>
+      <path d="M41 74H59L64 90H36Z" fill="#b9bcc4"/>
+      <path d="M28 92H72" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 100 100">
+      <path d="M26 82C12 82 3 73 3 61C3 50 12 43 23 44C23 29 35 18 50 18C64 18 74 27 76 39C89 38 97 48 97 60C97 73 88 82 74 82Z" fill="#fff"/>
+      <path d="M5 68C24 78 76 78 95 68C92 77 84 82 74 82H26C15 82 8 77 5 68Z" fill="#000" opacity=".13"/>
+    </symbol>
+    <symbol id="pink-hat" viewBox="104 -30 76 72">
+      <path d="M112 38L140 -20L170 34C152 26 130 28 112 38Z" fill="#ff3d7f"/>
+      <path d="M124 14L158 12M132 -4L149 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="140" cy="-19" r="8" fill="#fff"/>
+    </symbol>
+    <symbol id="blue-hat" viewBox="104 -30 76 72">
+      <path d="M112 38L140 -20L170 34C152 26 130 28 112 38Z" fill="#3f8cff"/>
+      <path d="M124 14L158 12M132 -4L149 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="140" cy="-19" r="8" fill="#fff"/>
+    </symbol>
+    <symbol id="robot" viewBox="0 0 200 200">
+      <path d="M100 34V14" stroke="#7d8798" stroke-width="8" stroke-linecap="round"/>
+      <circle class="robot-light" cx="100" cy="13" r="10" fill="#4fdc6b"/>
+      <path d="M44 142Q20 148 22 172M156 142Q180 148 178 172" fill="none" stroke="#7d8798" stroke-width="13" stroke-linecap="round"/>
+      <path d="M76 176V190M124 176V190" stroke="#7d8798" stroke-width="18" stroke-linecap="round"/>
+      <rect x="48" y="118" width="104" height="66" rx="16" fill="#c9d1dc"/>
+      <path d="M48 162C80 170 120 170 152 162V168Q152 184 136 184H64Q48 184 48 168Z" fill="#000" opacity=".17"/>
+      <circle cx="100" cy="146" r="11" fill="#ffd91a"/>
+      <path d="M24 66V90M176 66V90" stroke="#7d8798" stroke-width="13" stroke-linecap="round"/>
+      <rect x="32" y="32" width="136" height="92" rx="26" fill="#c9d1dc"/>
+      <rect x="46" y="48" width="108" height="60" rx="18" fill="#0b0d14"/>
+      <g class="robot-awake">
+        <circle cx="78" cy="72" r="11" fill="#3fd8ff"/>
+        <circle cx="122" cy="72" r="11" fill="#3fd8ff"/>
+        <path d="M82 92Q100 104 118 92" fill="none" stroke="#3fd8ff" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g class="robot-asleep">
+        <path d="M66 74Q78 84 90 74M110 74Q122 84 134 74" fill="none" stroke="#3fd8ff" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="100" cy="94" r="5" fill="#3fd8ff"/>
+      </g>
+    </symbol>
+    <symbol id="green-check" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#4fdc6b"/>
+      <path d="M29 52L44 67L72 35" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="red-cross" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#ff4438"/>
+      <path d="M34 34L66 66M66 34L34 66" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+    </symbol>
+</defs>
+</svg>

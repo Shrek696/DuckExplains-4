@@ -1,0 +1,510 @@
+/*
+==============================================================
+    ____ ____ ____
+   / ___/ ___/ ___|
+  | |   \___ \___ \
+  | |___ ___) |__) |
+   \____|____/____/
+
+  HOW IT LOOKS: colors, sizes and movement
+==============================================================
+
+  In this file, from top to bottom:
+  1. Fonts           the two letter styles
+  2. Colors          all colors in one place
+  3. Page + cards    one card fills the screen
+  4. Text + buttons  the parts every card uses
+  5. Ducks           one duck, two ducks, your duck
+  6. Card 1 to 6     the look of each screen
+  7. Home, dots, arrow
+  8. Movement        the bouncing and shaking
+  9. Phone on its side, and less movement
+
+  Try it: change --yellow to #ff8ad0 and reload the page.
+==============================================================
+*/
+
+@font-face {
+  font-family: "Lilita One";
+  src: url("../assets/fonts/LilitaOne-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Outfit;
+  src: url("../assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --black: #000;
+  --white: #fff;
+  --yellow: #ffd91a;
+  --cyan: #3fd8ff;
+  --red: #ff4438;
+  --blue: #3f8cff;
+  --pink: #ff8ad0;
+  --grey: #24262d;
+  --duck-color: var(--yellow);
+  --my-color: var(--yellow);
+  --my-hat: 0;
+  --hat: 0;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+  font: 500 17px/1.4 Outfit, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.drawings {
+  position: absolute;
+}
+
+#feed {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  outline: 0;
+}
+
+#feed::-webkit-scrollbar {
+  display: none;
+}
+
+section {
+  position: relative;
+  height: 100%;
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vh, 28px);
+  padding: calc(20px + env(safe-area-inset-top)) clamp(36px, 8vw, 64px) calc(84px + env(safe-area-inset-bottom));
+  text-align: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+h1,
+h2 {
+  margin: 0;
+  max-width: 13em;
+  font: 400 clamp(32px, min(9.5vw, 8vh), 64px)/1.03 "Lilita One", Outfit, sans-serif;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 20px;
+}
+
+button,
+.big-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--black);
+  font: 700 18px/1 Outfit, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s;
+}
+
+button:active,
+.big-link:active {
+  transform: scale(.94);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.duck-body {
+  fill: var(--duck-color);
+  transition: fill .25s;
+}
+
+.duck-hat {
+  opacity: var(--hat);
+  transition: opacity .2s;
+}
+
+:root[data-paint="red"] { --my-color: var(--red); }
+:root[data-paint="blue"] { --my-color: var(--blue); }
+:root[data-paint="pink"] { --my-color: var(--pink); }
+:root[data-paint="white"] { --my-color: var(--white); }
+:root[data-hat="on"] { --my-hat: 1; }
+
+.my-duck {
+  --duck-color: var(--my-color);
+  --hat: var(--my-hat);
+}
+
+.duck {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 5vw, 56px);
+  width: min(100%, 560px, 86vh);
+}
+
+.pair figure {
+  margin: 0;
+}
+
+.pair figcaption {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+button svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+#card-1 {
+  justify-content: flex-start;
+  padding-top: calc(clamp(28px, 8vh, 80px) + env(safe-area-inset-top));
+}
+
+#card-1 h1 {
+  color: var(--yellow);
+  font-size: clamp(64px, 19vw, 150px);
+  line-height: .9;
+}
+
+#card-1 h2 {
+  font-size: clamp(26px, 6vw, 40px);
+}
+
+#flock {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+}
+
+.big-duck {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+#copy {
+  transition: transform .5s cubic-bezier(.2, 1.5, .4, 1), opacity .2s;
+}
+
+#card-2:not(.done) #copy {
+  opacity: 0;
+  transform: translateX(-115%) scale(.7);
+}
+
+#card-2.done #fork-button {
+  visibility: hidden;
+}
+
+.color-button {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 4px solid var(--black);
+  box-shadow: 0 0 0 3px #555;
+}
+
+.color-button[aria-pressed="true"] {
+  box-shadow: 0 0 0 4px var(--white);
+}
+
+.red { background: var(--red); }
+.blue { background: var(--blue); }
+.pink { background: var(--pink); }
+.white { background: var(--white); }
+
+.ask {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 460px);
+}
+
+.ask + .ask {
+  margin-top: clamp(6px, 2vh, 20px);
+}
+
+.ask b {
+  font: 400 clamp(24px, 6vw, 32px)/1.1 "Lilita One", Outfit, sans-serif;
+}
+
+.ask .row {
+  flex-wrap: nowrap;
+}
+
+.ask button {
+  flex: 1;
+  min-height: 64px;
+  padding: 0 12px;
+  background: var(--grey);
+  color: var(--white);
+  font-size: 20px;
+}
+
+.ask .right,
+.answers .right {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.ask .wrong {
+  animation: shake .3s;
+}
+
+#card-5 {
+  gap: clamp(8px, 2vh, 24px);
+}
+
+#card-5 .pair {
+  width: min(100%, 440px, 50vh);
+}
+
+#card-5.done .red-later {
+  --duck-color: var(--red);
+}
+
+.answers {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 400px);
+}
+
+.answers button {
+  min-height: 60px;
+  background: var(--grey);
+  color: var(--white);
+}
+
+#card-6 {
+  gap: clamp(8px, 2vh, 22px);
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.last-duck {
+  --duck-color: var(--white);
+  width: min(66%, 300px, 32vh);
+}
+
+:root[data-paint] .last-duck {
+  --duck-color: var(--my-color);
+}
+
+#card-6 h2 {
+  font-size: clamp(38px, min(12vw, 10vh), 84px);
+}
+
+#card-6 .big-link {
+  background: var(--black);
+  color: var(--white);
+}
+
+#card-6 button {
+  background: none;
+  box-shadow: inset 0 0 0 3px var(--black);
+}
+
+#card-6 .small-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--black);
+  font-weight: 700;
+}
+
+#card-6 a:focus-visible,
+#card-6 button:focus-visible {
+  outline-color: var(--black);
+}
+
+#card-6 small {
+  max-width: 34em;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.home-button {
+  position: fixed;
+  z-index: 1;
+  top: calc(10px + env(safe-area-inset-top));
+  left: calc(10px + env(safe-area-inset-left));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--grey);
+  color: var(--white);
+}
+
+.home-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+#dots {
+  position: fixed;
+  top: 50%;
+  right: calc(14px + env(safe-area-inset-right));
+  display: grid;
+  gap: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+#dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 9px;
+  background: var(--white);
+  opacity: .4;
+  transition: height .2s, opacity .2s;
+}
+
+#dots .on {
+  height: 28px;
+  opacity: 1;
+}
+
+#next-button {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  padding: 0;
+  background: var(--white);
+}
+
+#next-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+#next-button.ready {
+  background: var(--cyan);
+  animation: bob 1s ease-in-out infinite;
+}
+
+#next-button[hidden] {
+  display: none;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-8px) rotate(-3deg); }
+}
+
+@keyframes shake {
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-5px); }
+}
+
+@media (max-height: 499px) and (orientation: landscape) {
+  section {
+    min-height: 320px;
+    gap: 10px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    padding-top: 14px;
+  }
+
+  #next-button {
+    right: calc(28px + env(safe-area-inset-right));
+    left: auto;
+  }
+
+  .answers {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #card-1 h1 {
+    font-size: 88px;
+  }
+
+  .big-duck {
+    scale: .6;
+  }
+
+  #card-3 .pair {
+    width: 76vh;
+  }
+
+  #card-4 .ask + .ask {
+    margin-top: 0;
+  }
+
+  #card-4 .ask {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
