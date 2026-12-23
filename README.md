@@ -83,6 +83,8 @@ In any modern browser. Nothing to download.
   branch and pull request
 - [Part 3](https://shrek696.github.io/DuckExplains-3/): open source, license,
   clone, green squares and secrets
+- [Part 5](https://shrek696.github.io/DuckExplains-5/): first repo, Markdown,
+  profile README, follow and safety
 
 ---
 
